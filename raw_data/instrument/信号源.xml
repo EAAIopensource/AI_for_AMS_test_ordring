@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<设备类别 id="信号源">
+  <型号 id="33220A">
+    <配置方式>NI-VISA</配置方式>
+    <配置 id="NI-VISA">
+      <操作 id="开机" Parameter="" HasReturn="false">
+        <指令>outp on</指令>
+      </操作>
+      <操作 id="关机" Parameter="" HasReturn="false">
+        <指令>outp off</指令>
+      </操作>
+      <操作 id="HSW配置" Parameter="" HasReturn="false">
+        <指令>:OUTPut:LOAD INF;FREQuency 1000000;FUNCtion SQU;:VOLTage:HiGH 5V;:VOLTage:LOW 0V;Output on</指令>
+      </操作>
+      <操作 id="读取电流" Parameter="" HasReturn="true">
+        <指令>MEASure:CURRent?</指令>
+      </操作>
+      <操作 id="设置电流" Parameter="电流" HasReturn="false">
+        <指令>current {电流}</指令>
+      </操作>
+      <操作 id="设置电压" Parameter="电压" HasReturn="false">
+        <指令>volt {电压}</指令>
+      </操作>
+      <操作 id="设置通道" Parameter="通道" HasReturn="false">
+        <指令>INSTrument:NSELect {通道}</指令>
+      </操作>
+      <操作 id="设置保护电流" Parameter="电流" HasReturn="false">
+        <指令>current:protection {电流};current:protection:State 1</指令>
+      </操作>
+      <操作 id="设置保护电压" Parameter="电压" HasReturn="false">
+        <指令>voltage:protection {电压};voltage:protection:State 1</指令>
+      </操作>
+      <操作 id="设置方波" Parameter="频率;高电平;低电平" HasReturn="false">
+        <指令>FREQuency {频率};FUNCtion SQU;:VOLTage:HiGH {高电平}V;:VOLTage:LOW {低电平}V</指令>
+      </操作>
+    </配置>
+  </型号>
+  <型号 id="NI_DCPower">
+    <配置方式>FUNCTION</配置方式>
+    <配置 id="FUNCTION">
+      <类 Type="NI_DCPower.Handler_DCPower, NI_TestBoard" IsVISA="false"/>
+      <操作 id="连接检测" Parameter="" HasReturn="true">
+        <方法 Name="CheckConnect"/>
+      </操作>
+      <操作 id="NI_DCPower_输出直流电压" Parameter="NI_DCPower_电压幅度;NI_DCPower_电压幅度范围;NI_DCPower_电流限制;NI_DCPower_电流限制范围;NI_DCPower_通道" HasReturn="true">
+        <方法 Name="SourceDCPower">
+          <参数 Type="System.Double" Value="{NI_DCPower_电压幅度}"/>
+          <参数 Type="System.Double" Value="{NI_DCPower_电压幅度范围}"/>
+          <参数 Type="System.Double" Value="{NI_DCPower_电流限制}"/>
+          <参数 Type="System.Double" Value="{NI_DCPower_电流限制范围}"/>
+          <参数 Type="System.String" Value="{NI_DCPower_通道}"/>
+        </方法>
+      </操作>
+    </配置>
+  </型号>
+</设备类别>

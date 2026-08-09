@@ -1,0 +1,12 @@
+{
+  "num_sequences": 2106,
+  "test_config_path": "./configs/HCE8055.yaml",
+  "phase_labels": {
+    "rising": "Rising",
+    "refinement": "Refinement",
+    "detecting": "Rising",
+    "monitoring": "Rising",
+    "target_tracking": "Refinement",
+    "final": "Final (end of training)"
+  }
+}

@@ -1,0 +1,6547 @@
+test_suite: HCE4613全参数
+version: 1.0.0
+instrument_instances:
+- id: 0
+  type: multimeter
+  name: 万用表_1
+- id: 1
+  type: multimeter
+  name: 万用表_2
+- id: 2
+  type: dc_power_supply
+  name: 供电电源_1
+- id: 3
+  type: dc_power_supply
+  name: 供电电源_2
+- id: 4
+  type: test_fixture
+  name: 测试夹具_1
+- id: 5
+  type: dc_electronic_load
+  name: 直流电子负载_1
+- id: 6
+  type: oscilloscope
+  name: 示波器_1
+test_items:
+- id: 0
+  name: 初始化
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    symbol: INIT
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置远程模式
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 5
+      parameters:
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 6
+      parameters:
+        标识符: '2'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 7
+      parameters:
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 8
+      parameters:
+        标识符: '2'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 9
+      parameters:
+        标识符: '1'
+        电压: '37'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置上限电压
+      operation_index: 10
+      parameters:
+        标识符: '1'
+        电压: '37'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 11
+      parameters:
+        标识符: '2'
+        电压: '3'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置上限电压
+      operation_index: 12
+      parameters:
+        标识符: '2'
+        电压: '3'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 13
+      parameters:
+        标识符: '1'
+        电压: '24'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 14
+      parameters:
+        标识符: '2'
+        电压: '0'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 15
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 16
+      parameters:
+        标识符: '2'
+        电流: '0.5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 开机
+      operation_index: 17
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 0
+      instrument: 万用表
+      action: 直流电压档
+      operation_index: 18
+      parameters:
+        标识符: '1'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 18
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      protection_voltage: 37.0
+      voltage: 37.0
+      protection_current: 0.5
+    resulting_parameters:
+      protection_voltage: 37.0
+      voltage: 24.0
+      protection_current: 0.5
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+- id: 1
+  name: OS测试VIN对PGND
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: VIN对PGND
+    symbol: OS测试VIN对PGND
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 0
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电压: '37'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '24'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '01'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 7
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        电流量程: ''
+        符号: PGND_SVIN
+        输出: 是
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 8
+      marker_type: judgment
+      parameters:
+        典型值: '60'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '100'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      protection_voltage: 37.0
+      voltage: 24.0
+      protection_current: 0.5
+    resulting_parameters:
+      protection_voltage: 37.0
+      voltage: 24.0
+      protection_current: 0.5
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: '01'
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: '01'
+- id: 2
+  name: OS测试VOUT对PGND
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: VOUT对PGND
+    symbol: OS测试VOUT对PGND
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 0
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电压: '37'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '24'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '02'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 7
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        电流量程: ''
+        符号: PGND_SVOUT
+        输出: 是
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 8
+      marker_type: judgment
+      parameters:
+        典型值: '60'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '100'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      protection_voltage: 37.0
+      voltage: 24.0
+      protection_current: 0.5
+    resulting_parameters:
+      protection_voltage: 37.0
+      voltage: 24.0
+      protection_current: 0.5
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: '02'
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: '02'
+- id: 3
+  name: 输入偏置电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mA
+    condition: RUN不关断
+    symbol: I_set
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '24'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 3
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '03'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '700'
+        标识符: '1'
+        测量模式: SOC1
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 8
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Ain
+        输出: 否
+  - stage_id: 7
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 9
+      parameters:
+        保留小数位数: '2'
+        公式: Ain
+        符号: Ain_c
+        输出: 是
+    marker_operation: null
+  - stage_id: 8
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '60'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '100'
+        最小值: '40'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      voltage: 24.0
+      protection_current: 0.5
+      current_limit: 0.5
+      protection_voltage: 37.0
+    resulting_parameters:
+      voltage: 24.0
+      protection_current: 0.5
+      current_limit: 0.5
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: SOC1
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 4
+  name: 输出电压1
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out1
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        符号: Vout24_0_CH1
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '12'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '12.31'
+        最小值: '11.83'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 5
+  name: 强制连续端电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: uA
+    condition: 空载
+    symbol: 强制连续端电流
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 1
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: uA
+        标识符: '2'
+        电流量程: '0.00001'
+        符号: IFB
+        输出: 否
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 1
+      parameters:
+        保留小数位数: '3'
+        公式: -IFB
+        符号: IFBout
+        输出: 是
+    marker_operation: null
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 2
+      marker_type: judgment
+      parameters:
+        典型值: '-1'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: '-2'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 6
+  name: 输出频率
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: kHz
+    condition: 空载
+    symbol: f_out
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_设置采集模式
+      operation_index: 0
+      parameters:
+        标识符: '1'
+        模式: AVERage
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器幅值设置
+      operation_index: 1
+      parameters:
+        偏置: '0'
+        幅值: '0.01'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器时基设置
+      operation_index: 2
+      parameters:
+        时基范围: 2e-5
+        标识符: '1'
+        采样率: '200000000'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_输入阻抗设置
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        通道: '1'
+        阻抗值: ONEMeg
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器触发设置
+      operation_index: 4
+      parameters:
+        是否触发: 'true'
+        标识符: '1'
+        触发方向: RIS
+        触发电平: '0'
+        通道: '1'
+    - instrument_id: null
+      instrument: 循环
+      action: 循环
+      operation_index: 5
+      parameters:
+        循环判定上限: '700'
+        循环判定下限: '500'
+        循环次数: '5'
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_采集频率
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: kHz
+        操作后延时: '100'
+        标识符: '1'
+        符号: fs1
+        输出: 否
+        通道: '1'
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 7
+      parameters:
+        保留小数位数: '2'
+        公式: fs1+100
+        符号: fs
+        输出: 是
+    marker_operation: null
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 8
+      marker_type: judgment
+      parameters:
+        典型值: '600'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '750'
+        最小值: '500'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 7
+  name: 输入电源电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: 满载
+    symbol: Is
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        电压: '24.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '8'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 6
+      parameters:
+        时间: '500'
+    marker_operation:
+      instrument_id: 2
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: A
+        标识符: '1'
+        符号: Iin1_24
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 6
+      marker_type: judgment
+      parameters:
+        典型值: '4.26'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '5'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      protection_current: 5.0
+      current_limit: 5.0
+      protection_voltage: 37.0
+      voltage: 24.0
+    resulting_parameters:
+      protection_current: 5.0
+      current_limit: 5.0
+  - instrument_id: 5
+    required_parameters:
+      current: 8.0
+    resulting_parameters:
+      current: 8.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 8
+  name: 输出电压1
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_out1
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        符号: Vout24_8_CH1
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '12'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '12.31'
+        最小值: '11.7'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 9
+  name: 输出纹波电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: 满载
+    symbol: V_pp
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_设置采集模式
+      operation_index: 0
+      parameters:
+        标识符: '1'
+        模式: NORMal
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 1
+      parameters:
+        时间: '100'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 2
+      parameters:
+        偏置: '0'
+        幅值: '0.01'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        时基范围: 5e-5
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器触发设置
+      operation_index: 4
+      parameters:
+        是否触发: 'true'
+        标识符: '1'
+        触发方向: RIS
+        触发电平: '0'
+        通道: '1'
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_采集峰峰值
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '100'
+        标识符: '1'
+        符号: VPP1_24
+        输出: 是
+        通道: '1'
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 6
+      parameters:
+        标识符: '1'
+        电流: '0'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 7
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 8
+      marker_type: judgment
+      parameters:
+        典型值: '20'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '50'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 10
+  name: 输出限制电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: 超载
+    symbol: 输出限制电流
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        电压: '24.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '8'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '8'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '8'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 6
+      parameters:
+        保留小数位数: '2'
+        公式: '8'
+        符号: Iset
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 7
+      parameters:
+        最大重试次数: '4'
+        结束条件: Abs(Vout33-12.07)>0.24
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 8
+      parameters:
+        保留小数位数: '2'
+        公式: Iset+1
+        符号: Iset
+        输出: 否
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 9
+      parameters:
+        标识符: '1'
+        电流: Iset
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 10
+      parameters:
+        时间: '300'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 9
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout33
+        输出: 否
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 10
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 11
+      parameters:
+        保留小数位数: '2'
+        公式: Iset
+        符号: IOUT1
+        输出: 是
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 12
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 13
+      marker_type: judgment
+      parameters:
+        典型值: '12'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      protection_current: 8.0
+      current_limit: 8.0
+      protection_voltage: 37.0
+      voltage: 24.0
+    resulting_parameters:
+      protection_current: 8.0
+      current_limit: 8.0
+  - instrument_id: 5
+    required_parameters:
+      current: 8.0
+    resulting_parameters:
+      current: 8.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 11
+  name: 欠压锁定电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 轻载
+    symbol: lock_V
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '8.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '8.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 4
+      parameters:
+        时间: '100'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '0.02'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 7
+      parameters:
+        保留小数位数: '2'
+        公式: '5'
+        符号: VSet1
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 8
+      parameters:
+        最大重试次数: '25'
+        结束条件: Vout24<0.2
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 9
+      parameters:
+        保留小数位数: '2'
+        公式: VSet1-0.1
+        符号: VSet1
+        输出: 否
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 10
+      parameters:
+        标识符: '1'
+        电压: VSet1
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 8
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout24
+        输出: 否
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 9
+      parameters:
+        时间: '100'
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 10
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 12
+      parameters:
+        保留小数位数: '2'
+        公式: VSet1
+        符号: VIN_UVLO
+        输出: 是
+    marker_operation: null
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 13
+      marker_type: judgment
+      parameters:
+        典型值: '3.2'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '4.8'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 37.0
+      protection_current: 8.0
+      current_limit: 8.0
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 5
+    required_parameters:
+      current: 0.02
+    resulting_parameters:
+      current: 0.02
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 12
+  name: 动态阶跃恢复时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: 空载
+    symbol: reset_time
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '24'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '4'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 5
+      parameters:
+        操作后延时: '200'
+        时基范围: 2e-4
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时基偏置
+      operation_index: 6
+      parameters:
+        时间: '0.00006'
+        标识符: '1'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 7
+      parameters:
+        偏置: '0'
+        幅值: '0.200'
+        操作后延时: '200'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 8
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 读取Vmin
+      operation_index: 8
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        操作后延时: '100'
+        标识符: '1'
+        符号: DownTriggerbase
+        输出: 否
+        通道: '1'
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 9
+      parameters:
+        保留小数位数: '2'
+        公式: DownTriggerbase-0.1
+        符号: DownTrigger
+        输出: 否
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_触发设置
+      operation_index: 10
+      parameters:
+        DSO_触发方向: FALL
+        DSO_触发电平: DownTrigger
+        操作后延时: '200'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 11
+      parameters:
+        操作后延时: '400'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_采集峰峰值
+      operation_index: 12
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '200'
+        标识符: '1'
+        符号: Vpp1
+        输出: 否
+        通道: '1'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_采集上升时间
+      operation_index: 13
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        操作后延时: '100'
+        标识符: '1'
+        符号: Time1
+        输出: 否
+        通道: '1'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 14
+      parameters:
+        操作后延时: '100'
+        时基范围: 2e-4
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 15
+      parameters:
+        偏置: '0'
+        幅值: '0.200'
+        操作后延时: '200'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 读取Vmax
+      operation_index: 16
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        操作后延时: '100'
+        标识符: '1'
+        符号: UpTriggerbase
+        输出: 否
+        通道: '1'
+  - stage_id: 5
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 17
+      parameters:
+        保留小数位数: '2'
+        公式: UpTriggerbase+0.15
+        符号: UpTrigger
+        输出: 否
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_触发设置
+      operation_index: 18
+      parameters:
+        DSO_触发方向: RIS
+        DSO_触发电平: UpTrigger
+        操作后延时: '200'
+        标识符: '1'
+        耦合: DC
+        通道: '1'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 19
+      parameters:
+        操作后延时: '400'
+        标识符: '1'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 20
+      parameters:
+        标识符: '1'
+        电流: '0'
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_采集峰峰值
+      operation_index: 21
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '200'
+        标识符: '1'
+        符号: Vpp2
+        输出: 否
+        通道: '1'
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_采集下降时间
+      operation_index: 22
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        操作后延时: '100'
+        标识符: '1'
+        符号: Time2
+        输出: 否
+        通道: '1'
+  - stage_id: 7
+    setup_operations:
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 23
+      parameters:
+        操作后延时: '0'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 24
+      parameters:
+        保留小数位数: '2'
+        公式: max(Time1,Time2)
+        符号: time
+        输出: 是
+    marker_operation: null
+  - stage_id: 8
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 25
+      marker_type: judgment
+      parameters:
+        典型值: '100'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '300'
+        最小值: ''
+  - stage_id: 9
+    setup_operations:
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时基偏置
+      operation_index: 26
+      parameters:
+        时间: '0'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      voltage: 24.0
+      protection_current: 5.0
+      current_limit: 5.0
+      protection_voltage: 37.0
+    resulting_parameters:
+      voltage: 24.0
+      protection_current: 5.0
+      current_limit: 5.0
+  - instrument_id: 5
+    required_parameters:
+      current: 4.0
+    resulting_parameters:
+      current: 0.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 13
+  name: 动态阶跃峰值电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: 空载
+    symbol: V_PEAK
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: max(Vpp1,Vpp2)
+        符号: Vpp
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '250'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '400'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 14
+  name: 输入偏置电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mA
+    condition: RUN不关断
+    symbol: I_set
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 2
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '36'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 6
+      parameters:
+        时间: '500'
+    marker_operation:
+      instrument_id: 2
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: IQ_SVIN
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '78'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '120'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      voltage: 36.0
+      protection_current: 0.5
+      current_limit: 0.5
+      protection_voltage: 37.0
+    resulting_parameters:
+      voltage: 36.0
+      protection_current: 0.5
+      current_limit: 0.5
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 15
+  name: 输出电压1
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out1
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 0
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 2
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        符号: Vout36_0_CH1
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 3
+      marker_type: judgment
+      parameters:
+        典型值: '12'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '12.31'
+        最小值: '11.83'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 16
+  name: 输入电源电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: 满载
+    symbol: Is
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        电压: '36.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '8'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 6
+      parameters:
+        时间: '400'
+    marker_operation:
+      instrument_id: 2
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: A
+        标识符: '1'
+        符号: Iin1_36
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vin1_36
+        输出: 否
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '2.9'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '4'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      protection_current: 5.0
+      current_limit: 5.0
+      protection_voltage: 37.0
+      voltage: 36.0
+    resulting_parameters:
+      protection_current: 5.0
+      current_limit: 5.0
+  - instrument_id: 5
+    required_parameters:
+      current: 8.0
+    resulting_parameters:
+      current: 8.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 17
+  name: 输出电压1
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_out1
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        符号: Vout36_8_CH1
+        输出: 是
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 1
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 2
+      marker_type: judgment
+      parameters:
+        典型值: '12'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '12.31'
+        最小值: '11.7'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 18
+  name: 输出限制电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: 超载
+    symbol: 输出限制电流
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        电压: '36.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '8'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '8'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '0'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 6
+      parameters:
+        保留小数位数: '2'
+        公式: '8'
+        符号: Iset1
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 7
+      parameters:
+        最大重试次数: '4'
+        结束条件: Abs(Vout36-12.07)>0.24
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 8
+      parameters:
+        保留小数位数: '2'
+        公式: Iset1+1
+        符号: Iset1
+        输出: 否
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 9
+      parameters:
+        标识符: '1'
+        电流: Iset1
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 10
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 9
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout36
+        输出: 否
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 10
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 11
+      parameters:
+        保留小数位数: '2'
+        公式: Iset1
+        符号: IOUT2
+        输出: 是
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 12
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 13
+      marker_type: judgment
+      parameters:
+        典型值: '12'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      protection_current: 8.0
+      current_limit: 8.0
+      protection_voltage: 37.0
+      voltage: 36.0
+    resulting_parameters:
+      protection_current: 8.0
+      current_limit: 8.0
+  - instrument_id: 5
+    required_parameters:
+      current: 0.0
+    resulting_parameters:
+      current: 0.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '700'
+      标识符: '1'
+      测量模式: SOC1
+- id: 19
+  name: 启动输入浪涌电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: 空载
+    symbol: 启动输入浪涌电流
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        电压: '36.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 4
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 3
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '200'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '04'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '200'
+        标识符: '1'
+        测量模式: SOC1
+  - stage_id: 6
+    setup_operations:
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        时基范围: 1e-2
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 9
+      parameters:
+        偏置: '0'
+        幅值: '0.5'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: DC
+        通道: '2'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_设置采集模式
+      operation_index: 10
+      parameters:
+        标识符: '1'
+        模式: NORMal
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_触发设置
+      operation_index: 11
+      parameters:
+        DSO_触发方向: RIS
+        DSO_触发电平: '0.3'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: DC
+        通道: '2'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_输入阻抗设置
+      operation_index: 12
+      parameters:
+        标识符: '1'
+        通道: '2'
+        阻抗值: ONEMeg
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 13
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 14
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '50'
+        标识符: '1'
+        测量模式: '19'
+  - stage_id: 7
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 读取Vmax
+      operation_index: 15
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '100'
+        标识符: '1'
+        符号: RT
+        输出: 否
+        通道: '2'
+  - stage_id: 8
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 16
+      parameters:
+        保留小数位数: '2'
+        公式: RT/1000
+        符号: RT
+        输出: 是
+    marker_operation: null
+  - stage_id: 9
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 17
+      marker_type: judgment
+      parameters:
+        典型值: '0.15'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '5'
+        最小值: '0'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      protection_current: 0.5
+      current_limit: 0.5
+      protection_voltage: 37.0
+      voltage: 36.0
+    resulting_parameters:
+      protection_current: 0.5
+      current_limit: 0.5
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: '19'
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '50'
+      标识符: '1'
+      测量模式: '19'
+- id: 20
+  name: 启动输入浪涌电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: 空载
+    symbol: 启动输入浪涌电流
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '24'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 4
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '04'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 8
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '200'
+        标识符: '1'
+        测量模式: SOC1
+  - stage_id: 6
+    setup_operations:
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        时基范围: 1e-1
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 10
+      parameters:
+        偏置: '0'
+        幅值: '1'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: DC
+        通道: '2'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_设置采集模式
+      operation_index: 11
+      parameters:
+        标识符: '1'
+        模式: NORMal
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_触发设置
+      operation_index: 12
+      parameters:
+        DSO_触发方向: RIS
+        DSO_触发电平: '0.3'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: DC
+        通道: '2'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 13
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 14
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '50'
+        标识符: '1'
+        测量模式: '19'
+  - stage_id: 7
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 读取Vmax
+      operation_index: 15
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '100'
+        标识符: '1'
+        符号: RT
+        输出: 否
+        通道: '2'
+  - stage_id: 8
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 16
+      parameters:
+        保留小数位数: '2'
+        公式: RT/1000
+        符号: RT
+        输出: 是
+    marker_operation: null
+  - stage_id: 9
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 17
+      marker_type: judgment
+      parameters:
+        典型值: '0.12'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '5'
+        最小值: '0'
+  - stage_id: 10
+    setup_operations:
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_输入阻抗设置
+      operation_index: 18
+      parameters:
+        标识符: '1'
+        通道: '2'
+        阻抗值: ONEMeg
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      protection_current: 0.5
+      current_limit: 0.5
+      voltage: 24.0
+      protection_voltage: 37.0
+    resulting_parameters:
+      protection_current: 0.5
+      current_limit: 0.5
+      voltage: 24.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: '19'
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '50'
+      标识符: '1'
+      测量模式: '19'
+- id: 21
+  name: 输入纹波电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: 空载
+    symbol: 输入纹波电压
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 0
+      parameters:
+        偏置: '0'
+        幅值: '0.01'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 1
+      parameters:
+        操作后延时: '100'
+        时基范围: 1e-4
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_设置通道带宽_默认MHz
+      operation_index: 2
+      parameters:
+        带宽值: '20'
+        标识符: '1'
+        通道: '1'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_输入阻抗设置
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        通道: '1'
+        阻抗值: ONEMeg
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_设置采集模式
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        模式: NORMal
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器触发设置
+      operation_index: 5
+      parameters:
+        是否触发: 'true'
+        标识符: '1'
+        触发方向: RIS
+        触发电平: '0'
+        通道: '1'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 8
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 9
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '05'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 10
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC1
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_采集峰峰值
+      operation_index: 11
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '100'
+        标识符: '1'
+        符号: VPP1_24
+        输出: 是
+        通道: '1'
+  - stage_id: 7
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 12
+      marker_type: judgment
+      parameters:
+        典型值: '10'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '30'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: SOC1
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC1
+- id: 22
+  name: 启动过冲
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: 空载
+    symbol: RUN_over
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.05'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 4
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 5
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 6
+      parameters:
+        标识符: '1'
+        电压: '24'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 3
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 6
+      parameters:
+        标识符: '1'
+        电流: '0.05'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 7
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 8
+      parameters:
+        标识符: '1'
+        电流: '0'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 10
+      parameters:
+        操作后延时: '100'
+        时基范围: 2e-3
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 11
+      parameters:
+        偏置: '0'
+        幅值: '5'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: DC
+        通道: '1'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_输入阻抗设置
+      operation_index: 12
+      parameters:
+        标识符: '1'
+        通道: '1'
+        阻抗值: ONEMeg
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_设置采集模式
+      operation_index: 13
+      parameters:
+        标识符: '1'
+        模式: NORMal
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_触发设置
+      operation_index: 14
+      parameters:
+        DSO_触发方向: RIS
+        DSO_触发电平: '10'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: DC
+        通道: '1'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 15
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 16
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '06'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 17
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC1
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 18
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: PGND
+  - stage_id: 7
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 19
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: 08
+  - stage_id: 8
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_采集上升时间
+      operation_index: 20
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        操作后延时: '100'
+        标识符: '1'
+        符号: RT
+        输出: 否
+        通道: '1'
+  - stage_id: 9
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 读取Vmax
+      operation_index: 21
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '100'
+        标识符: '1'
+        符号: Vmax
+        输出: 否
+        通道: '1'
+  - stage_id: 10
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 读取Vtop
+      operation_index: 22
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '100'
+        符号: Vtop
+        输出: 否
+        通道: '1'
+  - stage_id: 11
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 23
+      parameters:
+        保留小数位数: '2'
+        公式: Vmax-Vtop
+        符号: Overshoot
+        输出: 是
+    marker_operation: null
+  - stage_id: 12
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 24
+      marker_type: judgment
+      parameters:
+        典型值: '100'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '200'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      voltage: 24.0
+      protection_voltage: 37.0
+      protection_current: 0.5
+      current_limit: 0.5
+    resulting_parameters:
+      voltage: 24.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: 08
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: 08
+  - instrument_id: 5
+    required_parameters:
+      current: 0.05
+    resulting_parameters:
+      current: 0.0
+- id: 23
+  name: 启动时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: ms
+    condition: 空载
+    symbol: RUN_Time
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: RT/1000
+        符号: RT
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.3'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.5'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: 08
+    resulting_parameters:
+      measurement_mode: 08
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: 08
+- id: 24
+  name: 启动过冲
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: 空载
+    symbol: RUN_over
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.05'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 4
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 5
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 6
+      parameters:
+        标识符: '1'
+        电压: '36'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 7
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 7
+      parameters:
+        标识符: '1'
+        电流: '0.05'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 8
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 9
+      parameters:
+        标识符: '1'
+        电流: '0'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 10
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        时基范围: 2e-3
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 12
+      parameters:
+        偏置: '0'
+        幅值: '5'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: DC
+        通道: '1'
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_输入阻抗设置
+      operation_index: 13
+      parameters:
+        标识符: '1'
+        通道: '1'
+        阻抗值: ONEMeg
+    - instrument_id: 6
+      instrument: 示波器
+      action: 示波器_设置采集模式
+      operation_index: 14
+      parameters:
+        标识符: '1'
+        模式: NORMal
+    - instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_触发设置
+      operation_index: 15
+      parameters:
+        DSO_触发方向: RIS
+        DSO_触发电平: '10'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: DC
+        通道: '1'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 16
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 17
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '06'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 18
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC1
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 19
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: PGND
+  - stage_id: 7
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 20
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: 08
+  - stage_id: 8
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 时间测试_采集上升时间
+      operation_index: 21
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        操作后延时: '100'
+        标识符: '1'
+        符号: RT
+        输出: 否
+        通道: '1'
+  - stage_id: 9
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 读取Vmax
+      operation_index: 22
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '100'
+        标识符: '1'
+        符号: Vmax
+        输出: 否
+        通道: '1'
+  - stage_id: 10
+    setup_operations: []
+    marker_operation:
+      instrument_id: 6
+      instrument: 示波器
+      action: 读取Vtop
+      operation_index: 23
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        操作后延时: '100'
+        符号: Vtop
+        输出: 否
+        通道: '1'
+  - stage_id: 11
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 24
+      parameters:
+        保留小数位数: '2'
+        公式: Vmax-Vtop
+        符号: Overshoot
+        输出: 是
+    marker_operation: null
+  - stage_id: 12
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 25
+      marker_type: judgment
+      parameters:
+        典型值: '100'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '200'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      voltage: 36.0
+      protection_voltage: 37.0
+      protection_current: 0.5
+      current_limit: 0.5
+    resulting_parameters:
+      voltage: 36.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: 08
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: 08
+  - instrument_id: 5
+    required_parameters:
+      current: 0.05
+    resulting_parameters:
+      current: 0.0
+- id: 25
+  name: 启动时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: ms
+    condition: 空载
+    symbol: RUN_Time
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: RT/1000
+        符号: RT
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.3'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.5'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: 08
+    resulting_parameters:
+      measurement_mode: 08
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: 08
+- id: 26
+  name: FB引脚电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: FB_v
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 3
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 4
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电压: '24'
+    marker_operation:
+      instrument_id: 1
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 3
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '2'
+        符号: kong
+        输出: 否
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 8
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 9
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: 09
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 10
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '200'
+        标识符: '1'
+        测量模式: SOC1
+  - stage_id: 7
+    setup_operations: []
+    marker_operation:
+      instrument_id: 1
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 11
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '2'
+        符号: VFB1
+        输出: 否
+  - stage_id: 8
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 12
+      parameters:
+        保留小数位数: '2'
+        公式: VFB1
+        符号: VFB1
+        输出: 是
+    marker_operation: null
+  - stage_id: 9
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 13
+      marker_type: judgment
+      parameters:
+        典型值: '0.6'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.61'
+        最小值: '0.59'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      voltage: 24.0
+      protection_current: 0.5
+      current_limit: 0.5
+      protection_voltage: 37.0
+    resulting_parameters:
+      voltage: 24.0
+      protection_current: 0.5
+      current_limit: 0.5
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: SOC1
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '200'
+      标识符: '1'
+      测量模式: SOC1
+- id: 27
+  name: 裕度基准电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: 裕度基准电压
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SCO12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 1
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 3
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '10'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC1
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VMPGM
+        输出: 是
+  - stage_id: 7
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 6
+      marker_type: judgment
+      parameters:
+        典型值: '1.18'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.3'
+        最小值: '1.06'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SCO12
+    resulting_parameters:
+      measurement_mode: SOC1
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC1
+- id: 28
+  name: RUN接通阈值电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_RUNON
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '0.9'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        标识符: '2'
+        电压: '3'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        标识符: '2'
+        电压: '0.9'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置上限电压
+      operation_index: 3
+      parameters:
+        标识符: '2'
+        电压: '3'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 4
+      parameters:
+        标识符: '2'
+        电流: '0.5'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        标识符: '2'
+        电流: '0.5'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 开机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 7
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 8
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 9
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 10
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '11'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 11
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC13
+  - stage_id: 6
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 12
+      parameters:
+        保留小数位数: '2'
+        公式: '0.9'
+        符号: VRUN1_UP
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 13
+      parameters:
+        最大重试次数: '15'
+        结束条件: Abs(VRun1-12.07)<0.24
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 14
+      parameters:
+        保留小数位数: '2'
+        公式: VRUN1_UP+0.1
+        符号: VRUN1_UP
+        输出: 否
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 15
+      parameters:
+        标识符: '2'
+        电压: VRUN1_UP
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 16
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 17
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VRun1
+        输出: 否
+  - stage_id: 7
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 18
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 19
+      parameters:
+        保留小数位数: '2'
+        公式: VRUN1_UP
+        符号: Vout1_RUN
+        输出: 是
+    marker_operation: null
+  - stage_id: 8
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 20
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.9'
+        最小值: '1'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      protection_voltage: 3.0
+      voltage: 0.9
+      protection_current: 0.5
+      current_limit: 0.5
+    resulting_parameters:
+      protection_voltage: 3.0
+      voltage: 3.0
+      protection_current: 0.5
+      current_limit: 0.5
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: SOC13
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC13
+- id: 29
+  name: RUN关断阈值电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_RUNOFF
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: VRUN1_UP
+        符号: VRUN1_DOWN
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 1
+      parameters:
+        最大重试次数: '15'
+        结束条件: Abs(VRun2-12.07)>0.24
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 2
+      parameters:
+        保留小数位数: '2'
+        公式: VRUN1_DOWN-0.1
+        符号: VRUN1_DOWN
+        输出: 否
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '2'
+        电压: VRUN1_DOWN
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 4
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VRun2
+        输出: 否
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 6
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 关机
+      operation_index: 7
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 8
+      parameters:
+        保留小数位数: '2'
+        公式: VRUN1_DOWN
+        符号: Vout2_RUN
+        输出: 是
+    marker_operation: null
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 9
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.9'
+        最小值: '1'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC13
+    resulting_parameters:
+      measurement_mode: SOC13
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC13
+- id: 30
+  name: 强制连续阈值电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: 强制连续阈值电压
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '3.0'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        电压: '0.64'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        电压: '24.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 6
+      parameters:
+        标识符: '2'
+        电流: '1'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 7
+      parameters:
+        标识符: '2'
+        电流: '1'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 8
+      parameters:
+        标识符: '2'
+        电压: '0.64'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置上限电压
+      operation_index: 9
+      parameters:
+        标识符: '2'
+        电压: '3'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 开机
+      operation_index: 10
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: HCE4613全参数
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 8
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '12'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 9
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC13
+  - stage_id: 6
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 10
+      parameters:
+        保留小数位数: '2'
+        公式: '0.64'
+        符号: VSetC
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 11
+      parameters:
+        最大重试次数: '8'
+        结束条件: IOutC>0.05
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 12
+      parameters:
+        保留小数位数: '2'
+        公式: VSetC-0.01
+        符号: VSetC
+        输出: 否
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 13
+      parameters:
+        标识符: '2'
+        电压: VSetC
+    marker_operation:
+      instrument_id: 2
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 14
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: A
+        标识符: '1'
+        符号: IOutC
+        输出: 否
+  - stage_id: 7
+    setup_operations:
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 15
+      parameters:
+        时间: '100'
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 16
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 关机
+      operation_index: 17
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 18
+      parameters:
+        保留小数位数: '2'
+        公式: VSetC
+        符号: VSetC_o
+        输出: 是
+    marker_operation: null
+  - stage_id: 8
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 19
+      marker_type: judgment
+      parameters:
+        典型值: '0.6'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.63'
+        最小值: '0.57'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      protection_current: 1.0
+      current_limit: 1.0
+      voltage: 0.64
+      protection_voltage: 3.0
+    resulting_parameters:
+      protection_current: 1.0
+      current_limit: 1.0
+      voltage: 3.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: SOC13
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC13
+  - instrument_id: 2
+    required_parameters:
+      protection_voltage: 37.0
+      voltage: 24.0
+      protection_current: 0.5
+      current_limit: 0.5
+- id: 31
+  name: PGOOD翻转电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: 先上升再下降
+    symbol: PGOOD_reverse
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        标识符: '2'
+        电压: '3'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        标识符: '2'
+        电流: '0.5'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '2'
+        电流: '0.5'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '2'
+        电压: '0.6'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 8
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '13'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 9
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC13
+  - stage_id: 6
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 10
+      parameters:
+        保留小数位数: '2'
+        公式: '0.6'
+        符号: VSetP1
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 11
+      parameters:
+        最大重试次数: '8'
+        结束条件: VPgood1<0.2
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 12
+      parameters:
+        保留小数位数: '2'
+        公式: VSetP1+0.01
+        符号: VSetP1
+        输出: 否
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 13
+      parameters:
+        标识符: '2'
+        电压: VSetP1
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 14
+      parameters:
+        时间: '200'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 15
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VPgood1
+        输出: 否
+  - stage_id: 7
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 16
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 17
+      parameters:
+        保留小数位数: '2'
+        公式: VSetP1
+        符号: VSetP2
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 18
+      parameters:
+        最大重试次数: '8'
+        结束条件: VPgood2>4.5
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 19
+      parameters:
+        保留小数位数: '2'
+        公式: VSetP2-0.01
+        符号: VSetP2
+        输出: 否
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 20
+      parameters:
+        标识符: '2'
+        电压: VSetP2
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 21
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 22
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VPgood2
+        输出: 否
+  - stage_id: 8
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 23
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 关机
+      operation_index: 24
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 25
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(VSetP1-VSetP2)/0.6
+        符号: Vpgood1
+        输出: 是
+    marker_operation: null
+  - stage_id: 9
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 26
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '10'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      protection_voltage: 3.0
+      protection_current: 0.5
+      current_limit: 0.5
+      voltage: 0.6
+    resulting_parameters:
+      protection_voltage: 3.0
+      protection_current: 0.5
+      current_limit: 0.5
+      voltage: 0.6
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: SOC13
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC13
+- id: 32
+  name: PGOOD上升阈值电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: 空载
+    symbol: PGOOD上升阈值电压
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*(VSetP1-0.6)/0.6
+        符号: Vpgoodup1
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '10'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '13'
+        最小值: '7'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC13
+    resulting_parameters:
+      measurement_mode: SOC13
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC13
+- id: 33
+  name: PGOOD翻转电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: 先下降再上升
+    symbol: PGOOD_reverse
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        标识符: '2'
+        电压: '3'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        标识符: '2'
+        电流: '0.5'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '2'
+        电流: '0.5'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '2'
+        电压: '0.6'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 5
+      parameters:
+        保留小数位数: '2'
+        公式: '0.6'
+        符号: VSetP3
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 6
+      parameters:
+        最大重试次数: '8'
+        结束条件: VPgood3<0.2
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 7
+      parameters:
+        保留小数位数: '2'
+        公式: VSetP3-0.01
+        符号: VSetP3
+        输出: 否
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 8
+      parameters:
+        标识符: '2'
+        电压: VSetP3
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 9
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 10
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VPgood3
+        输出: 否
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 11
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 12
+      parameters:
+        保留小数位数: '2'
+        公式: VSetP3
+        符号: VSetP4
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 13
+      parameters:
+        最大重试次数: '8'
+        结束条件: VPgood4>4.5
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 14
+      parameters:
+        保留小数位数: '2'
+        公式: VSetP4+0.01
+        符号: VSetP4
+        输出: 否
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 15
+      parameters:
+        标识符: '2'
+        电压: VSetP4
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 16
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 17
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VPgood4
+        输出: 否
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 18
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 关机
+      operation_index: 19
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 20
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(VSetP3-VSetP4)/0.6
+        符号: Vpgood2
+        输出: 是
+    marker_operation: null
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 21
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '10'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      protection_voltage: 3.0
+      protection_current: 0.5
+      current_limit: 0.5
+      voltage: 0.6
+    resulting_parameters:
+      protection_voltage: 3.0
+      protection_current: 0.5
+      current_limit: 0.5
+      voltage: 0.6
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC13
+    resulting_parameters:
+      measurement_mode: SOC13
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC13
+- id: 34
+  name: PGOOD下降阈值电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: 空载
+    symbol: PGOOD下降阈值电压
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*(VSetP3-0.6)/0.6
+        符号: Vpgoodup2
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-10'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '-7'
+        最小值: '-13'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC13
+    resulting_parameters:
+      measurement_mode: SOC13
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC13
+- id: 35
+  name: PGOOD低电平电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: PGOOD_low_V
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 0
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 1
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 3
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '14'
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC13
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VPG_CH1
+        输出: 是
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 6
+      marker_type: judgment
+      parameters:
+        典型值: '0.2'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.4'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: SOC13
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: SOC13
+- id: 36
+  name: 软启动电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: uA
+    condition: 空载
+    symbol: RUN_I
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 1
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 3
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '15'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC13
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 1
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: uA
+        标识符: '2'
+        电流量程: '0.00001'
+        符号: ISS
+        输出: 否
+  - stage_id: 7
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 6
+      parameters:
+        保留小数位数: '2'
+        公式: -ISS
+        符号: ISSout
+        输出: 是
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 8
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 8
+      marker_type: judgment
+      parameters:
+        典型值: '-1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '-0.5'
+        最小值: '-2.5'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: REST
+- id: 37
+  name: DRVCC输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mA
+    condition: 空载
+    symbol: DRVCC输入电流
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 1
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 3
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '16'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC13
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 1
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '2'
+        电流量程: '0.1'
+        符号: ISS
+        输出: 是
+  - stage_id: 7
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 8
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '22'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '30'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: REST
+- id: 38
+  name: 输入偏置电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: uA
+    condition: 不连续
+    symbol: I_set
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '37.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '36'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 1
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 3
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: '17'
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '200'
+        标识符: '1'
+        测量模式: SOC1
+  - stage_id: 6
+    setup_operations: []
+    marker_operation:
+      instrument_id: 1
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: uA
+        标识符: '2'
+        电流量程: '0.001'
+        符号: IQ_SVIN
+        输出: 是
+  - stage_id: 7
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '50'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '500'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      voltage: 36.0
+      protection_voltage: 37.0
+      protection_current: 0.5
+      current_limit: 0.5
+    resulting_parameters:
+      voltage: 36.0
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: SOC1
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '200'
+      标识符: '1'
+      测量模式: SOC1
+- id: 39
+  name: 效率
+  type: efficiency
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: 满载
+    symbol: η
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*(Vout24_8_CH1*8/24/Iin1_24)
+        符号: η
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: '88'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '200'
+      标识符: '1'
+      测量模式: SOC1
+- id: 40
+  name: 效率
+  type: efficiency
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: 满载
+    symbol: η
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*(Vout36_8_CH1*8/36/Iin1_36)
+        符号: η
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: '100'
+        内控最小值: '80'
+        最大值: ''
+        最小值: '88'
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '200'
+      标识符: '1'
+      测量模式: SOC1
+- id: 41
+  name: 负载调整率
+  type: regulation
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: 满载
+    symbol: S_i
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(Vout24_0_CH1-Vout24_8_CH1)/Vout24_8_CH1
+        符号: Si_CH1
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '6'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '200'
+      标识符: '1'
+      测量模式: SOC1
+- id: 42
+  name: 负载调整率
+  type: regulation
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: 满载
+    symbol: S_i
+    power: 36V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(Vout36_0_CH1-Vout36_8_CH1)/Vout36_8_CH1
+        符号: Si_CH1
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '6'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '200'
+      标识符: '1'
+      测量模式: SOC1
+- id: 43
+  name: 电压调整率
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: 空载
+    symbol: S_v
+    power: 24V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(Vout24_0_CH1-Vout36_0_CH1)/Vout24_0_CH1
+        符号: SV_CH1
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.5'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC1
+    resulting_parameters:
+      measurement_mode: SOC1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '200'
+      标识符: '1'
+      测量模式: SOC1
+- id: 44
+  name: 手动复位
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    symbol: manual_reset
+    power: 24V
+    compensation: '0'
+    channel: '4'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 0
+      parameters:
+        电流: '0.05'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 关机
+      operation_index: 1
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: SOC12
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 3
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: '18'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '0.05'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 6
+      parameters:
+        操作后延时: '2000'
+        标识符: '1'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 7
+      parameters:
+        操作后延时: '20'
+        标识符: '1'
+    - instrument_id: 5
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 8
+      parameters:
+        标识符: '1'
+        电流: '0'
+    marker_operation:
+      instrument_id: 4
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 9
+      marker_type: fixture
+      parameters:
+        型号: 4613全参数新
+        操作后延时: '20'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 5
+    setup_operations:
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 10
+      parameters:
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 11
+      parameters:
+        标识符: '2'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 12
+      parameters:
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 13
+      parameters:
+        标识符: '2'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 4
+    required_parameters:
+      measurement_mode: SOC12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: 4613全参数新
+      操作后延时: '20'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 5
+    required_parameters:
+      current: 0.05
+    resulting_parameters:
+      current: 0.0
+constraints:
+  sequential:
+  - - 8
+    - 39
+  - - 7
+    - 39
+  - - 17
+    - 40
+  - - 16
+    - 40
+  - - 4
+    - 41
+  - - 8
+    - 41
+  - - 15
+    - 42
+  - - 17
+    - 42
+  - - 4
+    - 43
+  - - 15
+    - 43
+  fixed_position:
+  - test_id: 0
+    position: first
+  - test_id: 44
+    position: last
+instrument_id_mapping:
+  0:
+    xml_name: 万用表_1
+    xml_identifier: '1'
+    xml_type: 万用表
+    yaml_type: multimeter
+    used_identifiers:
+    - '1'
+  1:
+    xml_name: 万用表_2
+    xml_identifier: '2'
+    xml_type: 万用表
+    yaml_type: multimeter
+    used_identifiers:
+    - '2'
+  2:
+    xml_name: 供电电源_1
+    xml_identifier: '1'
+    xml_type: 供电电源
+    yaml_type: dc_power_supply
+    used_identifiers:
+    - '1'
+  3:
+    xml_name: 供电电源_2
+    xml_identifier: '2'
+    xml_type: 供电电源
+    yaml_type: dc_power_supply
+    used_identifiers:
+    - '2'
+  4:
+    xml_name: 测试夹具_1
+    xml_identifier: '1'
+    xml_type: 测试夹具
+    yaml_type: test_fixture
+    used_identifiers:
+    - '1'
+  5:
+    xml_name: 直流电子负载_1
+    xml_identifier: '1'
+    xml_type: 直流电子负载
+    yaml_type: dc_electronic_load
+    used_identifiers:
+    - '1'
+  6:
+    xml_name: 示波器_1
+    xml_identifier: '1'
+    xml_type: 示波器
+    yaml_type: oscilloscope
+    used_identifiers:
+    - '1'
+test_case_metadata:
+  product_model: HCE4613
+  product_type: HCE4613
+  test_temperature: 常温
+  test_stage: 验收
+  test_conclusion: 合格品/不合格品

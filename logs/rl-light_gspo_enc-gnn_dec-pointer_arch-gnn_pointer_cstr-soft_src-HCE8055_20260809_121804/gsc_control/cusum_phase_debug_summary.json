@@ -1,0 +1,10 @@
+{
+  "algorithm": "light_gspo",
+  "exported_at_utc": "2026-08-09T06:02:26.667192+00:00",
+  "num_train_steps": 200,
+  "group_size": 8,
+  "timeline_phase_counts": {
+    "rising": 40,
+    "refinement": 160
+  }
+}

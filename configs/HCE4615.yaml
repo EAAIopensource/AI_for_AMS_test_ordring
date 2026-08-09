@@ -1,0 +1,8426 @@
+test_suite: HCE4615_HL_常温
+version: 1.0.0
+instrument_instances:
+- id: 0
+  type: multimeter
+  name: 万用表_1
+- id: 1
+  type: dc_power_supply
+  name: 供电电源_1
+- id: 2
+  type: dc_power_supply
+  name: 供电电源_2
+- id: 3
+  type: test_fixture
+  name: 测试夹具_1
+- id: 4
+  type: dc_electronic_load
+  name: 直流电子负载_1
+- id: 5
+  type: oscilloscope
+  name: 示波器_1
+test_items:
+- id: 0
+  name: 初始化
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    symbol: INIT
+    power: 3.3V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '0.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        电压: '0.0'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电压: '0'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 6
+      parameters:
+        标识符: '2'
+        电压: '0'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 7
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 开机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 9
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 10
+      parameters:
+        标识符: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 11
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 12
+      parameters:
+        标识符: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 13
+      parameters:
+        标识符: '1'
+        电压: '6'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置上限电压
+      operation_index: 14
+      parameters:
+        标识符: '1'
+        电压: '6'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 15
+      parameters:
+        标识符: '2'
+        电压: '6'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置上限电压
+      operation_index: 16
+      parameters:
+        标识符: '2'
+        电压: '6'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 17
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 18
+      parameters:
+        标识符: '2'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 19
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 20
+      parameters:
+        标识符: '2'
+        电流: '0.2'
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 19
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  instrument_requirements:
+  - instrument_id: 1
+    required_parameters:
+      voltage: 0.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 6.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+  - instrument_id: 2
+    required_parameters:
+      voltage: 0.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 6.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+- id: 1
+  name: 输入电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_in
+    power: 3.3V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH11
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 5
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 6
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 7
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vin1_3_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 8
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '3.3'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH11
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 3.3
+      protection_voltage: 6.0
+    resulting_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 3.3
+- id: 2
+  name: 输入电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_in
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH11
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vin1_5_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH11
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+- id: 3
+  name: 输入电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_in
+    power: 5.5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH11
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vin1_6_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '5.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH11
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.5
+- id: 4
+  name: 输入电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_in
+    power: 3.3V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH21
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vin2_3_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '3.3'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH21
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 3.3
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 3.3
+- id: 5
+  name: 输入电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_in
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH21
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vin2_5_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH21
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+- id: 6
+  name: 输入电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_in
+    power: 5.5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH21
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vin2_6_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '5.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH21
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.5
+- id: 7
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: I_in
+    power: 3.3V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin1_3_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '101'
+        最小值: '50'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 3.3
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 3.3
+- id: 8
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: I_in
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin1_5_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '101'
+        最小值: '50'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+- id: 9
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: I_in
+    power: 5.5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin1_6_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '101'
+        最小值: '50'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.5
+- id: 10
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: I_in
+    power: 3.3V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin2_3_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '101'
+        最小值: '50'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 3.3
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 3.3
+- id: 11
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: I_in
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin2_5_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '101'
+        最小值: '50'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+- id: 12
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: I_in
+    power: 5.5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin2_6_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '101'
+        最小值: '50'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.5
+- id: 13
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out
+    power: 3.3V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout1_3_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 3.3
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 3.3
+- id: 14
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout1_5_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+- id: 15
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out
+    power: 5.5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout1_6_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.5
+- id: 16
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out
+    power: 3.3V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout2_3_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 3.3
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 3.3
+- id: 17
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout2_5_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+- id: 18
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out
+    power: 5.5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout2_6_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 5
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 6
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 7
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.5
+- id: 19
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: I_in
+    power: 3.3V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 6
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 7
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 8
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 9
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin1_3_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 10
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 12
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      current_limit: 5.0
+      voltage: 3.3
+      protection_current: 5.0
+      protection_voltage: 6.0
+    resulting_parameters:
+      current_limit: 5.0
+      voltage: 3.3
+      protection_current: 5.0
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 20
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: I_in
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin1_5_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 21
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: I_in
+    power: 5.5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin1_6_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.5
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 22
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: I_in
+    power: 3.3V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin2_3_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 3.3
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 3.3
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 23
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: I_in
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        符号: Iin2_5_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 24
+  name: 输入电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: I_in
+    power: 5.5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: A
+        标识符: '1'
+        符号: Iin2_6_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.5
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 25
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_out
+    power: 3.3V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout1_3_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 3.3
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 3.3
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 26
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_out
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout1_5_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 27
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_out
+    power: 5.5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH12
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout1_6_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH12
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.5
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 28
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_out
+    power: 3.3V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '3.3'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '3.3'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout2_3_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 3.3
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 3.3
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 29
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_out
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout2_5_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 30
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_out
+    power: 5.5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH22
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5.5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vout2_6_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH22
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.5
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.5
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 31
+  name: 输出纹波电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_pp
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH13
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 5
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 1
+      parameters:
+        偏置: '0'
+        幅值: '0.01'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    - instrument_id: 5
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        时基范围: 5e-5
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 5
+      instrument: 示波器
+      action: 时间测试_触发设置
+      operation_index: 3
+      parameters:
+        DSO_触发方向: RIS
+        DSO_触发电平: '0.001'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 6
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 7
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 8
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 5
+      instrument: 示波器
+      action: 时间测试_采集峰峰值
+      operation_index: 9
+      marker_type: collection
+      parameters:
+        保留小数位数: '0'
+        单位: mV
+        操作后延时: '100'
+        标识符: '1'
+        符号: Vpp1
+        输出: 是
+        通道: '1'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 10
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 12
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 13
+      marker_type: judgment
+      parameters:
+        典型值: '30'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '50'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH13
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 32
+  name: 输出纹波电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_pp
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '6.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH23
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 5
+      instrument: 示波器
+      action: 时间测试_幅值设置
+      operation_index: 1
+      parameters:
+        偏置: '0'
+        幅值: '0.01'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    - instrument_id: 5
+      instrument: 示波器
+      action: 时间测试_时基设置
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        时基范围: 5e-5
+        标识符: '1'
+        采样率: '20000000'
+    - instrument_id: 5
+      instrument: 示波器
+      action: 时间测试_触发设置
+      operation_index: 3
+      parameters:
+        DSO_触发方向: RIS
+        DSO_触发电平: '0.001'
+        操作后延时: '100'
+        标识符: '1'
+        耦合: AC
+        通道: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '6'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 6
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 7
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 8
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 5
+      instrument: 示波器
+      action: 时间测试_采集峰峰值
+      operation_index: 9
+      marker_type: collection
+      parameters:
+        保留小数位数: '0'
+        单位: mV
+        操作后延时: '100'
+        标识符: '1'
+        符号: Vpp2
+        输出: 是
+        通道: '1'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 10
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 12
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 13
+      marker_type: judgment
+      parameters:
+        典型值: '30'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '50'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH23
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 4
+    required_parameters:
+      current: 6.0
+    resulting_parameters:
+      current: 6.0
+- id: 33
+  name: 效率
+  type: efficiency
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: η
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*(Vout1_5_1*6/5/Iin1_5_1)
+        符号: η1
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '79'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: '75'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+- id: 34
+  name: 效率
+  type: efficiency
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: η
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*(Vout2_5_1*6/5/Iin2_5_1)
+        符号: η2
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '79'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: ''
+        最小值: '75'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+- id: 35
+  name: 负载调整率
+  type: regulation
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: S_i
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(Vout1_5_0-Vout1_5_1)/Vout1_5_1
+        符号: Si1
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.5'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+- id: 36
+  name: 负载调整率
+  type: regulation
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: S_i
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(Vout2_5_0-Vout2_5_1)/Vout2_5_1
+        符号: Si2
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.5'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+- id: 37
+  name: 电压调整率
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: S_v
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(Vout1_5_0-Vout1_3_0)/Vout1_5_0
+        符号: SV1
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.5'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+- id: 38
+  name: 电压调整率
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: S_v
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(Vout2_5_0-Vout2_3_0)/Vout2_5_0
+        符号: SV2
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.5'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+- id: 39
+  name: RUN
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: Run
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH14
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VRUN1_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 9
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH14
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 5.0
+      protection_voltage: 6.0
+    resulting_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 5.0
+- id: 40
+  name: RUN
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: Run
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH24
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 2
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 3
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VRUN2_0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 5
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 6
+      marker_type: judgment
+      parameters:
+        典型值: '1.5'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.526'
+        最小值: '1.474'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH24
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+- id: 41
+  name: RUN
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 轻载
+    symbol: Run
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '0.01'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH15
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '0.01'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 6
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 7
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 8
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 9
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VRUN1_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 10
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 12
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 13
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.3'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH15
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      current_limit: 5.0
+      protection_current: 5.0
+      voltage: 5.0
+      protection_voltage: 6.0
+    resulting_parameters:
+      current_limit: 5.0
+      protection_current: 5.0
+      voltage: 5.0
+  - instrument_id: 4
+    required_parameters:
+      current: 0.01
+    resulting_parameters:
+      current: 0.01
+- id: 42
+  name: RUN
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 轻载
+    symbol: Run
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '0.01'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH25
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.01'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VRUN2_1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.3'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH25
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 4
+    required_parameters:
+      current: 0.01
+    resulting_parameters:
+      current: 0.01
+- id: 43
+  name: PGOOD低电平电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: PGOOD_low_V
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH16
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VPGOOD1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 9
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '5'
+        最小值: '4.5'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH16
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 5.0
+      protection_voltage: 6.0
+    resulting_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 5.0
+- id: 44
+  name: PGOOD低电平电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: PGOOD_low_V
+    power: 5V
+    compensation: '0'
+    channel: '2'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: CH26
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 2
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 3
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VPGOOD2
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 4
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 5
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 6
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '5'
+        最小值: '4.5'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: CH26
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+- id: 45
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 2
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 6
+      parameters:
+        电压: '1.8'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 7
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: LDO1
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        标识符: '2'
+        电压: '1.8'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '2'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vldo_out0
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '1.2'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.26'
+        最小值: '1.14'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: LDO1
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 2
+    required_parameters:
+      voltage: 1.8
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 1.8
+- id: 46
+  name: 输出电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: V_out
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 3
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 5
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 6
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 7
+      parameters:
+        电压: '1.8'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 8
+      parameters:
+        电流: '1.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: LDO1
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 2
+      parameters:
+        标识符: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        标识符: '2'
+        电流: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 6
+      parameters:
+        标识符: '2'
+        电流: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 7
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 8
+      parameters:
+        标识符: '2'
+        电压: '1.8'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 9
+      parameters:
+        标识符: '1'
+        电流: '1.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 10
+      parameters:
+        时间: '50'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 12
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 开机
+      operation_index: 13
+      parameters:
+        操作后延时: '800'
+        标识符: '2'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 14
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vldo_out1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 15
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 16
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 关机
+      operation_index: 17
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 18
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 19
+      marker_type: judgment
+      parameters:
+        典型值: '1.2'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.26'
+        最小值: '1.14'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: LDO1
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      current_limit: 5.0
+      protection_current: 5.0
+      voltage: 5.0
+      protection_voltage: 6.0
+    resulting_parameters:
+      current_limit: 5.0
+      protection_current: 5.0
+      voltage: 5.0
+  - instrument_id: 2
+    required_parameters:
+      current_limit: 5.0
+      protection_current: 5.0
+      voltage: 1.8
+      protection_voltage: 6.0
+    resulting_parameters:
+      current_limit: 5.0
+      protection_current: 5.0
+      voltage: 1.8
+  - instrument_id: 4
+    required_parameters:
+      current: 1.5
+    resulting_parameters:
+      current: 1.5
+- id: 47
+  name: 负载调整率
+  type: regulation
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 满载
+    symbol: S_i
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: 100*Abs(Vldo_out0-Vldo_out1)/Vldo_out1
+        符号: Si3
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '5'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+- id: 48
+  name: EN功能
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: EN_Function
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 3
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 5
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 6
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 7
+      parameters:
+        电压: '1.8'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: LDO2
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 1
+      parameters:
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 2
+      parameters:
+        标识符: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        标识符: '2'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 6
+      parameters:
+        标识符: '2'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 7
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 8
+      parameters:
+        标识符: '2'
+        电压: '1.8'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 9
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 10
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 开机
+      operation_index: 11
+      parameters:
+        操作后延时: '800'
+        标识符: '2'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 12
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vldo_en1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 13
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 14
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 关机
+      operation_index: 15
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 16
+      marker_type: judgment
+      parameters:
+        典型值: '1.2'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.26'
+        最小值: '1.14'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: LDO2
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 5.0
+      protection_voltage: 6.0
+    resulting_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 5.0
+  - instrument_id: 2
+    required_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 1.8
+      protection_voltage: 6.0
+    resulting_parameters:
+      current_limit: 0.2
+      protection_current: 0.2
+      voltage: 1.8
+- id: 49
+  name: EN功能
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: EN_Function
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 2
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 6
+      parameters:
+        电压: '1.8'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 7
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: LDO3
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        标识符: '2'
+        电压: '1.8'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '100'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '2'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 6
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: Vldo_en2
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 7
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 关机
+      operation_index: 9
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.3'
+        最小值: ''
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: LDO3
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 2
+    required_parameters:
+      voltage: 1.8
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 1.8
+- id: 50
+  name: PGOOD低电平电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: PGOOD_low_V
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 1
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 2
+      parameters:
+        电压: '6.0'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 4
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 5
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 6
+      parameters:
+        电压: '1.8'
+        单位: V
+        标识符: '2'
+      is_supplemented: true
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 7
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '2'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: LDO4
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        标识符: '2'
+        电压: '1.8'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '800'
+        标识符: '2'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VPGOOD3
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 3
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 6
+      marker_type: fixture
+      parameters:
+        型号: '4615'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: REST
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 7
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 关机
+      operation_index: 8
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 9
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.8'
+        最小值: '1.4'
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: LDO4
+    resulting_parameters:
+      measurement_mode: REST
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 5.0
+  - instrument_id: 2
+    required_parameters:
+      voltage: 1.8
+      protection_voltage: 6.0
+      protection_current: 0.2
+      current_limit: 0.2
+    resulting_parameters:
+      voltage: 1.8
+- id: 51
+  name: 复位
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    symbol: reset
+    power: 12V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 0
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 2
+      instrument: 供电电源
+      action: 关机
+      operation_index: 1
+      parameters:
+        操作后延时: '100'
+        标识符: '2'
+    - instrument_id: 4
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 3
+    required_parameters:
+      measurement_mode: REST
+    resulting_parameters:
+      measurement_mode: REST
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '4615'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: REST
+constraints:
+  sequential:
+  - - 20
+    - 33
+  - - 26
+    - 33
+  - - 23
+    - 34
+  - - 29
+    - 34
+  - - 14
+    - 35
+  - - 26
+    - 35
+  - - 17
+    - 36
+  - - 29
+    - 36
+  - - 14
+    - 36
+  - - 13
+    - 37
+  - - 17
+    - 38
+  - - 16
+    - 38
+  - - 45
+    - 47
+  - - 46
+    - 47
+  fixed_position:
+  - test_id: 0
+    position: first
+  - test_id: 51
+    position: last
+instrument_id_mapping:
+  0:
+    xml_name: 万用表_1
+    xml_identifier: '1'
+    xml_type: 万用表
+    yaml_type: multimeter
+    used_identifiers:
+    - '1'
+  1:
+    xml_name: 供电电源_1
+    xml_identifier: '1'
+    xml_type: 供电电源
+    yaml_type: dc_power_supply
+    used_identifiers:
+    - '1'
+  2:
+    xml_name: 供电电源_2
+    xml_identifier: '2'
+    xml_type: 供电电源
+    yaml_type: dc_power_supply
+    used_identifiers:
+    - '2'
+  3:
+    xml_name: 测试夹具_1
+    xml_identifier: '1'
+    xml_type: 测试夹具
+    yaml_type: test_fixture
+    used_identifiers:
+    - '1'
+  4:
+    xml_name: 直流电子负载_1
+    xml_identifier: '1'
+    xml_type: 直流电子负载
+    yaml_type: dc_electronic_load
+    used_identifiers:
+    - '1'
+  5:
+    xml_name: 示波器_1
+    xml_identifier: '1'
+    xml_type: 示波器
+    yaml_type: oscilloscope
+    used_identifiers:
+    - '1'
+test_case_metadata:
+  product_model: HL
+  product_type: HCE4615
+  test_temperature: 常温
+  test_stage: 终测
+  test_conclusion: 合格品/不合格品

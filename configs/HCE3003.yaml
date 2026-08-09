@@ -1,0 +1,2033 @@
+test_suite: HCE3003_MG_高温
+version: 1.0.0
+instrument_instances:
+- id: 0
+  type: multimeter
+  name: 万用表_1
+- id: 1
+  type: dc_power_supply
+  name: 供电电源_1
+- id: 2
+  type: test_fixture
+  name: 测试夹具_1
+- id: 3
+  type: dc_electronic_load
+  name: 直流电子负载_1
+- id: 4
+  type: oscilloscope
+  name: 示波器_1
+test_items:
+- id: 0
+  name: 初始化
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: "Vin=5V\n      Vin=12V Vin=20V  \n      空载"
+    symbol: INIT
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '2.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '20.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OCP过流保护
+      operation_index: 2
+      parameters:
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置上限电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '21'
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 复位
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 清空OVP过压保护
+      operation_index: 3
+      parameters:
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电压: '20.5'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 1
+    required_parameters:
+      voltage: 21.0
+      protection_current: 2.0
+      protection_voltage: 20.5
+    resulting_parameters:
+      voltage: 21.0
+      protection_current: 2.0
+      protection_voltage: 20.5
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 复位
+    resulting_parameters:
+      measurement_mode: 复位
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 复位
+- id: 1
+  name: 输入电流1
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: "Vin=5V\n      Vin=12V Vin=20V  \n      空载"
+    symbol: I_in1
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '2.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '20.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '5'
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 1
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: A
+        标识符: '1'
+        符号: Iin1
+        输出: 是
+  instrument_requirements:
+  - instrument_id: 1
+    required_parameters:
+      voltage: 5.0
+      current_limit: 0.2
+      protection_current: 2.0
+      protection_voltage: 20.5
+    resulting_parameters:
+      voltage: 5.0
+      current_limit: 0.2
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 2
+  name: 输出电压1
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: "Vin=5V\n      Vin=12V Vin=20V  \n      空载"
+    symbol: V_out1
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: V
+        标识符: '1'
+        符号: Vout1
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '1.500'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.540'
+        最小值: '1.460'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 3
+  name: 输入电流2
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: I_in2
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 0
+      parameters:
+        电压: '20.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '2'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '1.5'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 5
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: A
+        标识符: '1'
+        符号: Iin2
+        输出: 是
+  instrument_requirements:
+  - instrument_id: 1
+    required_parameters:
+      protection_current: 2.0
+      current_limit: 2.0
+      voltage: 5.0
+      protection_voltage: 20.5
+    resulting_parameters:
+      protection_current: 2.0
+      current_limit: 2.0
+  - instrument_id: 3
+    required_parameters:
+      current: 1.5
+    resulting_parameters:
+      current: 1.5
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 4
+  name: 输出电压2
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: V_out2
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: V
+        标识符: '1'
+        符号: Vout2
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '1.500'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.540'
+        最小值: '1.300'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输入电压
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 3
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: V
+        标识符: '1'
+        符号: Vin1
+        输出: 否
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输入电压
+    resulting_parameters:
+      measurement_mode: 输入电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输入电压
+- id: 5
+  name: 输出纹波电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: "≤20MHz, Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: V_pp
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 示波器
+      action: 采集纹波电压mV
+      operation_index: 1
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        标识符: '1'
+        符号: Vpp1
+        输出: 是
+        通道: '1'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 2
+      marker_type: judgment
+      parameters:
+        典型值: '30'
+        内控最大值: ''
+        内控最小值: '3'
+        最大值: '50'
+        最小值: '-'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 6
+  name: 效率
+  type: efficiency
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: η
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: (Vout2*1.5)/(Vin1*Iin2)*100
+        符号: N1
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: '100'
+        内控最小值: ''
+        最大值: ''
+        最小值: '71'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 7
+  name: 输入电流1
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: "Vin=5V\n      Vin=12V Vin=20V  \n      空载"
+    symbol: I_in1
+    power: 12V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '2.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '20.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '12.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '10'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '12'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: A
+        标识符: '1'
+        符号: Iin1_2
+        输出: 是
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '10'
+      标识符: '1'
+      测量模式: 输出电压
+  - instrument_id: 1
+    required_parameters:
+      voltage: 12.0
+      current_limit: 0.2
+      protection_current: 2.0
+      protection_voltage: 20.5
+    resulting_parameters:
+      voltage: 12.0
+      current_limit: 0.2
+- id: 8
+  name: 输出电压1
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: "Vin=5V\n      Vin=12V Vin=20V  \n      空载"
+    symbol: V_out1
+    power: 12V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: V
+        标识符: '1'
+        符号: Vout1_2
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '1.500'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.540'
+        最小值: '1.460'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '10'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 9
+  name: 输入电流2
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: I_in2
+    power: 12V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '2.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '20.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '2.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        电压: '12.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '1.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电流: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '2'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '1.5'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: A
+        标识符: '1'
+        符号: Iin2_2
+        输出: 是
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+  - instrument_id: 1
+    required_parameters:
+      current_limit: 2.0
+      protection_current: 2.0
+      voltage: 12.0
+      protection_voltage: 20.5
+    resulting_parameters:
+      current_limit: 2.0
+      protection_current: 2.0
+  - instrument_id: 3
+    required_parameters:
+      current: 1.5
+    resulting_parameters:
+      current: 1.5
+- id: 10
+  name: 输出电压2
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: V_out2
+    power: 12V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: V
+        标识符: '1'
+        符号: Vout2_2
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '1.500'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.540'
+        最小值: '1.300'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输入电压
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 3
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: V
+        标识符: '1'
+        符号: Vin2
+        输出: 否
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输入电压
+    resulting_parameters:
+      measurement_mode: 输入电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输入电压
+- id: 11
+  name: 输出纹波电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: "≤20MHz, Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: V_pp
+    power: 12V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 示波器
+      action: 采集纹波电压mV
+      operation_index: 1
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        标识符: '1'
+        符号: Vpp2
+        输出: 是
+        通道: '1'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 2
+      marker_type: judgment
+      parameters:
+        典型值: '30'
+        内控最大值: ''
+        内控最小值: '3'
+        最大值: '50'
+        最小值: '-'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 12
+  name: 效率
+  type: efficiency
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: η
+    power: 12V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: (Vout2_2*1.5)/(Vin2*Iin2_2)*100
+        符号: N2
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '100'
+        最小值: '71'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 13
+  name: 输入电流1
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: "Vin=5V\n      Vin=12V Vin=20V  \n      空载"
+    symbol: I_in1
+    power: 20V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '2.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '20.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        电压: '20.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '10'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电压: '20'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 4
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: A
+        标识符: '1'
+        符号: Iin1_3
+        输出: 是
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '10'
+      标识符: '1'
+      测量模式: 输出电压
+  - instrument_id: 1
+    required_parameters:
+      voltage: 20.0
+      current_limit: 0.2
+      protection_current: 2.0
+      protection_voltage: 20.5
+    resulting_parameters:
+      voltage: 20.0
+      current_limit: 0.2
+- id: 14
+  name: 输出电压1
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: "Vin=5V\n      Vin=12V Vin=20V  \n      空载"
+    symbol: V_out1
+    power: 20V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: V
+        标识符: '1'
+        符号: Vout1_3
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '1.500'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.540'
+        最小值: '1.460'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '10'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 15
+  name: 输入电流2
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: A
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: I_in2
+    power: 20V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 0
+      parameters:
+        电流: '2.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电压
+      operation_index: 1
+      parameters:
+        电压: '20.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '2.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        电压: '20.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        电流: '1.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        标识符: '1'
+        电流: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置保护电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '2'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '1.5'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '800'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电流
+      operation_index: 5
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: A
+        标识符: '1'
+        符号: Iin2_3
+        输出: 是
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+  - instrument_id: 1
+    required_parameters:
+      current_limit: 2.0
+      protection_current: 2.0
+      voltage: 20.0
+      protection_voltage: 20.5
+    resulting_parameters:
+      current_limit: 2.0
+      protection_current: 2.0
+  - instrument_id: 3
+    required_parameters:
+      current: 1.5
+    resulting_parameters:
+      current: 1.5
+- id: 16
+  name: 输出电压2
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: V_out2
+    power: 20V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 0
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: V
+        标识符: '1'
+        符号: Vout2_3
+        输出: 是
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '1.500'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.540'
+        最小值: '1.300'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输入电压
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 3
+      marker_type: collection
+      parameters:
+        保留小数位数: '4'
+        单位: V
+        标识符: '1'
+        符号: Vin3
+        输出: 否
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输入电压
+    resulting_parameters:
+      measurement_mode: 输入电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输入电压
+- id: 17
+  name: 输出纹波电压
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: "≤20MHz, Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: V_pp
+    power: 20V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 示波器
+      action: 采集纹波电压mV
+      operation_index: 1
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mV
+        标识符: '1'
+        符号: Vpp3
+        输出: 是
+        通道: '1'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 2
+      marker_type: judgment
+      parameters:
+        典型值: '20'
+        内控最大值: ''
+        内控最小值: '3'
+        最大值: '50'
+        最小值: '-'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 5
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 18
+  name: 效率
+  type: efficiency
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=1.5A"
+    symbol: η
+    power: 20V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: (Vout2_3*1.5)/(Vin3*Iin2_3)*100
+        符号: N2
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '100'
+        最小值: '71'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 19
+  name: 电压调整率
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: "Vin=5V~20V\n      空载"
+    symbol: S_v
+    power: 12V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: (Vout1_3-Vout1)/Vout1_2*100
+        符号: SV
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '0.6'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.5'
+        最小值: '-'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 20
+  name: 负载调整率
+  type: regulation
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: '%'
+    condition: "Vin=5V\n      Vin=12V Vin=20V\n      Io=0~1.5A"
+    symbol: S_i
+    power: 12V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: (Vout2-Vout2_2)/Vout2_2*100
+        符号: SI
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '8'
+        最小值: '-'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+- id: 21
+  name: 手动复位
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    symbol: manual_reset
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 0
+      parameters:
+        电流: '0.05'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 复位
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 1
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输入放电
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 2
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出放电
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电流: '0.05'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 5
+      parameters:
+        时间: '2500'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 6
+      parameters:
+        标识符: '1'
+        电流: '0'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 7
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 复位
+    resulting_parameters:
+      measurement_mode: 输出放电
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出放电
+  - instrument_id: 3
+    required_parameters:
+      current: 0.05
+    resulting_parameters:
+      current: 0.0
+- id: 22
+  name: 复位
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    symbol: reset
+    power: 5V
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations: []
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: '3003'
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 复位
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 1
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 复位
+    resulting_parameters:
+      measurement_mode: 复位
+    fixture_parameters:
+      型号: '3003'
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 复位
+constraints:
+  sequential:
+  - - 16
+    - 18
+  - - 15
+    - 18
+  - - 14
+    - 19
+  - - 2
+    - 19
+  - - 8
+    - 19
+  - - 4
+    - 20
+  - - 10
+    - 20
+  - - 10
+    - 12
+  - - 9
+    - 12
+  - - 4
+    - 6
+  - - 3
+    - 6
+  fixed_position:
+  - test_id: 0
+    position: first
+  - test_id: 22
+    position: last
+  - test_id: 21
+    position: 21
+instrument_id_mapping:
+  0:
+    xml_name: 万用表_1
+    xml_identifier: '1'
+    xml_type: 万用表
+    yaml_type: multimeter
+    used_identifiers:
+    - '1'
+  1:
+    xml_name: 供电电源_1
+    xml_identifier: '1'
+    xml_type: 供电电源
+    yaml_type: dc_power_supply
+    used_identifiers:
+    - '1'
+  2:
+    xml_name: 测试夹具_1
+    xml_identifier: '1'
+    xml_type: 测试夹具
+    yaml_type: test_fixture
+    used_identifiers:
+    - '1'
+  3:
+    xml_name: 直流电子负载_1
+    xml_identifier: '1'
+    xml_type: 直流电子负载
+    yaml_type: dc_electronic_load
+    used_identifiers:
+    - '1'
+  4:
+    xml_name: 示波器_1
+    xml_identifier: '1'
+    xml_type: 示波器
+    yaml_type: oscilloscope
+    used_identifiers:
+    - '1'
+test_case_metadata:
+  product_model: MG
+  product_type: HCE3003
+  test_temperature: 高温
+  test_stage: 终测
+  test_conclusion: 合格品/不合格品

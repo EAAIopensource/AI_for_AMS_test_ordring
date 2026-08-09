@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<设备类别 id="直流电子负载">
+  <型号 id="IT8812C">
+    <配置方式>NI-VISA</配置方式>
+    <配置 id="NI-VISA">
+      <操作 id="开机" Parameter="" HasReturn="false">
+        <指令>input on</指令>
+      </操作>
+      <操作 id="关机" Parameter="" HasReturn="false">
+        <指令>input off</指令>
+      </操作>
+      <操作 id="读取电流" Parameter="" HasReturn="true">
+        <指令>MEASure:CURRent?</指令>
+      </操作>
+      <操作 id="设置电流" Parameter="电流" HasReturn="false">
+        <指令>current {电流}</指令>
+      </操作>
+      <操作 id="设置远程模式" Parameter="" HasReturn="false">
+        <指令>SYST:REM</指令>
+      </操作>
+    </配置>
+  </型号>
+</设备类别>

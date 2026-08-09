@@ -1,0 +1,27 @@
+{
+  "num_sequences": 2094,
+  "unique_sequences": 2094,
+  "unique_ratio": 1.0,
+  "mean_normalized_edit_distance": 0.9348666666666667,
+  "embedding_convex_hull_area": 7153.969005277099,
+  "violation_rate": 0.5415472779369628,
+  "by_phase": {
+    "rising": {
+      "count": 320,
+      "unique_sequences": 320,
+      "unique_ratio": 1.0,
+      "mean_normalized_edit_distance": 0.9311333333333335,
+      "embedding_convex_hull_area": 2296.8241145198804,
+      "violation_rate": 1.0
+    },
+    "refinement": {
+      "count": 1774,
+      "unique_sequences": 1774,
+      "unique_ratio": 1.0,
+      "mean_normalized_edit_distance": 0.9318000000000001,
+      "embedding_convex_hull_area": 6540.392907628854,
+      "violation_rate": 0.4588500563697858
+    }
+  },
+  "embedding_method": "tsne"
+}

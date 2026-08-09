@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<设备类别 id="万用表">
+  <型号 id="MODEL DMM6500">
+    <配置方式>NI-VISA</配置方式>
+    <配置 id="NI-VISA">
+      <操作 id="初始化" Parameter="" HasReturn="false">
+        <指令>TRIG:LOAD \"DurationLoop\",3600,0.1;init</指令>
+      </操作>
+      <操作 id="采集直流电压" Parameter="" HasReturn="true">
+        <指令>abort;MEASure:VOLTage:DC?</指令>
+      </操作>
+      <操作 id="采集交流电压" Parameter="" HasReturn="true">
+        <指令>abort;MEASure:CURRent:AC?</指令>
+      </操作>
+      <操作 id="采集直流电流" Parameter="电流量程" HasReturn="true">
+        <指令>abort;:SENS:CURRENT:RANG {电流量程};MEASure:CURRent:DC?</指令>
+      </操作>
+      <操作 id="采集电阻" Parameter="" HasReturn="true">
+        <指令>abort;MEAS:RES?</指令>
+      </操作>
+      <操作 id="直流电压档" Parameter="" HasReturn="false">
+        <指令>abort;:SENS:FUNC "VOLT:DC"</指令>
+      </操作>
+    </配置>
+    <配置 id="FUNCTION">
+      <类 Type="IviDriver.DMM, IviDriver" IsVISA="true"/>
+      <操作 id="采集直流电压" Parameter="" HasReturn="true">
+        <方法 Name="MeasureDCVoltage"/>
+      </操作>
+      <操作 id="采集交流电压" Parameter="" HasReturn="true">
+        <方法 Name="MeasureACVoltage"/>
+      </操作>
+      <操作 id="采集直流电流" Parameter="电流量程" HasReturn="true">
+        <方法 Name="MeasureDCCurrent">
+          <参数 Type="System.String" Value="{电流量程}"/>
+        </方法>
+      </操作>
+      <操作 id="采集电阻" Parameter="" HasReturn="true">
+        <方法 Name="MeasureResistance"/>
+      </操作>
+    </配置>
+  </型号>
+  <型号 id="NI_DMM">
+    <配置方式>FUNCTION</配置方式>
+    <配置 id="FUNCTION">
+      <类 Type="NI_DMM.Handler_DMM, NI_TestBoard" IsVISA="false"/>
+      <操作 id="连接检测" Parameter="" HasReturn="true">
+        <方法 Name="CheckConnect"/>
+      </操作>
+      <操作 id="NI_DMM_测量电压" Parameter="" HasReturn="true">
+        <方法 Name="MeasureVoltage"/>
+      </操作>
+    </配置>
+  </型号>
+</设备类别>

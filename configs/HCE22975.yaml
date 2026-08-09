@@ -1,0 +1,3384 @@
+test_suite: HCE22975_M_常温
+version: 1.0.0
+instrument_instances:
+- id: 0
+  type: multimeter
+  name: 万用表_1
+- id: 1
+  type: dc_power_supply
+  name: 供电电源_1
+- id: 2
+  type: test_fixture
+  name: 测试夹具_1
+- id: 3
+  type: dc_electronic_load
+  name: 直流电子负载_1
+- id: 4
+  type: oscilloscope
+  name: 示波器_1
+test_items:
+- id: 0
+  name: 初始化
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    symbol: INIT
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '5.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        通道: '1'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE00804
+        操作后延时: '10'
+        标识符: '1'
+        测量模式: 复位
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 1
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: mA
+        标识符: '1'
+        电流量程: '0.001'
+        符号: Ix
+        输出: 否
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        通道: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 4
+      parameters:
+        标识符: '1'
+        电流: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        通道: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 6
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 7
+      parameters:
+        标识符: '1'
+        电流: '0.5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 8
+      parameters:
+        标识符: '1'
+        通道: '3'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 9
+      parameters:
+        标识符: '1'
+        电压: '0'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 复位
+    resulting_parameters:
+      measurement_mode: 复位
+    fixture_parameters:
+      型号: HCE00804
+      操作后延时: '10'
+      标识符: '1'
+      测量模式: 复位
+  - instrument_id: 1
+    required_parameters:
+      channel: 1
+      voltage: 5.0
+      current_limit: 5.0
+    resulting_parameters:
+      channel: 3
+      voltage: 0.0
+      current_limit: 0.5
+- id: 1
+  name: 输入电流1
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: uA
+    condition: 关闭状态下的VIN供电电流a
+    symbol: I_in1
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '0.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        通道: '3'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 供电电流
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 2
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: uA
+        标识符: '1'
+        电流量程: '0.001'
+        符号: I1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 3
+      marker_type: judgment
+      parameters:
+        典型值: ''
+        内控最大值: ''
+        内控最小值: '0.0000001'
+        最大值: '8'
+        最小值: ''
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 供电电流
+    resulting_parameters:
+      measurement_mode: 供电电流
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 供电电流
+  - instrument_id: 1
+    required_parameters:
+      channel: 3
+      voltage: 0.0
+      current_limit: 0.5
+- id: 2
+  name: 关断电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: uA
+    condition: VBIAS关断电流a
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '0.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        通道: '3'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: VBIAS关断电流
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 2
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: uA
+        标识符: '1'
+        电流量程: '0.001'
+        符号: I2
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 3
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: '-'
+        内控最小值: '0.0000001'
+        最大值: '2.3'
+        最小值: '-'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: VBIAS关断电流
+    resulting_parameters:
+      measurement_mode: VBIAS关断电流
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: VBIAS关断电流
+  - instrument_id: 1
+    required_parameters:
+      channel: 3
+      voltage: 0.0
+      current_limit: 0.5
+- id: 3
+  name: 输出下拉电阻
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: Ω
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '0.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        通道: '3'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出下拉电阻
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集电阻
+      operation_index: 2
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: Ω
+        操作后延时: '100'
+        标识符: '1'
+        符号: R1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 3
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: '-'
+        内控最小值: '0.0000001'
+        最大值: '300'
+        最小值: '-'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出下拉电阻
+    resulting_parameters:
+      measurement_mode: 输出下拉电阻
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出下拉电阻
+  - instrument_id: 1
+    required_parameters:
+      channel: 3
+      voltage: 0.0
+      current_limit: 0.5
+- id: 4
+  name: 静态电流
+  type: current
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: uA
+    condition: VBIAS静态电流
+    symbol: I1
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '0.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        通道: '3'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: VBIAS静态电流
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电流
+      operation_index: 2
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: uA
+        标识符: '1'
+        电流量程: '0.001'
+        符号: I3
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 3
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: '-'
+        内控最小值: '0.0000001'
+        最大值: '60'
+        最小值: '-'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: VBIAS静态电流
+    resulting_parameters:
+      measurement_mode: VBIAS静态电流
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: VBIAS静态电流
+  - instrument_id: 1
+    required_parameters:
+      channel: 3
+      voltage: 0.0
+      current_limit: 0.5
+- id: 5
+  name: 输出电压1
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 空载
+    symbol: V_out1
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '0.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        通道: '3'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 2
+      parameters:
+        时间: '1000'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 3
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: V1
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 4
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '5.5'
+        最小值: '4.5'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 5
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+  - instrument_id: 1
+    required_parameters:
+      channel: 3
+      voltage: 0.0
+      current_limit: 0.5
+- id: 6
+  name: 输出电压2
+  type: voltage
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: 3A
+    symbol: V_out2
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '5.24'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '3.0'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 3
+      parameters:
+        通道: '1'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 输出电压
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '3'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '500'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        通道: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 6
+      parameters:
+        标识符: '1'
+        电压: '5.24'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 7
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 8
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: V2
+        输出: 是
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 9
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '5.5'
+        最小值: '4.5'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 10
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 12
+      parameters:
+        标识符: '1'
+        通道: '2'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 13
+      parameters:
+        标识符: '1'
+        电压: '0'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 14
+      parameters:
+        标识符: '1'
+        通道: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 15
+      parameters:
+        标识符: '1'
+        电压: '5'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 输出电压
+    resulting_parameters:
+      measurement_mode: 输出电压
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 输出电压
+  - instrument_id: 1
+    required_parameters:
+      channel: 1
+      voltage: 5.24
+      current_limit: 0.5
+    resulting_parameters:
+      channel: 1
+      voltage: 5.0
+  - instrument_id: 3
+    required_parameters:
+      current: 3.0
+    resulting_parameters:
+      current: 3.0
+- id: 7
+  name: 压降
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: △V1
+    symbol: △V
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 3
+      parameters:
+        通道: '1'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 压降
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        通道: '1'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 6
+      parameters:
+        保留小数位数: '2'
+        公式: '5'
+        符号: VS
+        输出: 否
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电压
+      operation_index: 7
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        标识符: '1'
+        符号: VR
+        输出: 否
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 8
+      parameters:
+        最大重试次数: '5'
+        结束条件: Abs(VR-5)<0.1
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 9
+      parameters:
+        保留小数位数: '2'
+        公式: VS+0.1
+        符号: VS
+        输出: 否
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 10
+      parameters:
+        标识符: '1'
+        电压: VS
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 11
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电压
+      operation_index: 12
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        标识符: '1'
+        符号: VS
+        输出: 否
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 13
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 14
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: mV
+        标识符: '1'
+        符号: V3
+        输出: 是
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 15
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: '-'
+        内控最小值: '-'
+        最大值: '-'
+        最小值: '-'
+  - stage_id: 6
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 16
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 17
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 压降
+    resulting_parameters:
+      measurement_mode: 压降
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 压降
+  - instrument_id: 1
+    required_parameters:
+      channel: 1
+      voltage: 5.0
+      current_limit: 0.5
+    resulting_parameters:
+      channel: 1
+  - instrument_id: 3
+    required_parameters:
+      current: 0.2
+    resulting_parameters:
+      current: 0.2
+- id: 8
+  name: 压降
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mV
+    condition: △V2 Vin=2.5V
+    symbol: △V
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '2.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        电流: '0.2'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 3
+      parameters:
+        通道: '1'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 压降
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 设置电流
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电流: '0.2'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '50'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 开机
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        通道: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 6
+      parameters:
+        标识符: '1'
+        电压: '2.5'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 7
+      parameters:
+        保留小数位数: '2'
+        公式: '5'
+        符号: VS
+        输出: 否
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电压
+      operation_index: 8
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        标识符: '1'
+        符号: VR
+        输出: 否
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 9
+      parameters:
+        最大重试次数: '5'
+        结束条件: Abs(VR-2.5)<0.1
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 10
+      parameters:
+        保留小数位数: '2'
+        公式: VS+0.1
+        符号: VS
+        输出: 否
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 11
+      parameters:
+        标识符: '1'
+        电压: VS
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 12
+      parameters:
+        时间: '100'
+    marker_operation:
+      instrument_id: 1
+      instrument: 供电电源
+      action: 获取输出电压
+      operation_index: 13
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        标识符: '1'
+        符号: VS
+        输出: 否
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 14
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 15
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: mV
+        标识符: '1'
+        符号: V4
+        输出: 是
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 16
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: '-'
+        内控最小值: '-'
+        最大值: '-'
+        最小值: '-'
+  - stage_id: 6
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 17
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 18
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 压降
+    resulting_parameters:
+      measurement_mode: 压降
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 压降
+  - instrument_id: 1
+    required_parameters:
+      channel: 1
+      voltage: 2.5
+      current_limit: 0.5
+    resulting_parameters:
+      channel: 1
+      voltage: 2.5
+  - instrument_id: 3
+    required_parameters:
+      current: 0.2
+    resulting_parameters:
+      current: 0.2
+- id: 9
+  name: 导通电阻
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mΩ
+    condition: VBIAS=5VRON1
+    symbol: RON
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '1'
+        公式: V3/0.2-70
+        符号: R2
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '90'
+        最小值: '-'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 压降
+    resulting_parameters:
+      measurement_mode: 压降
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 压降
+- id: 10
+  name: 导通电阻
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: mΩ
+    condition: VBIAS=5VRON2
+    symbol: RON
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '1'
+        公式: V4/0.2-70
+        符号: R3
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '90'
+        最小值: '-'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 压降
+    resulting_parameters:
+      measurement_mode: 压降
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 压降
+- id: 11
+  name: 使能滞回
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: VENH1 Vin=2.5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '2.5'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        通道: '1'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 使能滞回
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        通道: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '2.5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 4
+      parameters:
+        时间: '50'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 5
+      parameters:
+        保留小数位数: '2'
+        公式: '0.78'
+        符号: VS
+        输出: 否
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 6
+      parameters:
+        保留小数位数: '2'
+        公式: '0'
+        符号: VX1
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 7
+      parameters:
+        最大重试次数: '40'
+        结束条件: VX1>2.48
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 8
+      parameters:
+        保留小数位数: '2'
+        公式: VS+0.01
+        符号: VS
+        输出: 否
+    - instrument_id: null
+      instrument: 信号源
+      action: 设置电压
+      operation_index: 9
+      parameters:
+        标识符: '1'
+        电压: VS
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 10
+      parameters:
+        时间: '300'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 11
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        符号: VX1
+        输出: 否
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 12
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 13
+      parameters:
+        保留小数位数: '2'
+        公式: VS
+        符号: VS
+        输出: 是
+    marker_operation: null
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 14
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.1'
+        最小值: '-'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 使能滞回
+    resulting_parameters:
+      measurement_mode: 使能滞回
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 使能滞回
+  - instrument_id: 1
+    required_parameters:
+      channel: 1
+      voltage: 2.5
+      current_limit: 0.5
+    resulting_parameters:
+      channel: 1
+      voltage: 2.5
+- id: 12
+  name: 使能滞回
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: VENL1 Vin=2.5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 0
+      parameters:
+        时间: '50'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 1
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        符号: VX1
+        输出: 否
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 2
+      parameters:
+        保留小数位数: '2'
+        公式: VS
+        符号: VS2
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 3
+      parameters:
+        最大重试次数: '40'
+        结束条件: VX1<0.1
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 4
+      parameters:
+        保留小数位数: '2'
+        公式: VS2-0.01
+        符号: VS2
+        输出: 否
+    - instrument_id: null
+      instrument: 信号源
+      action: 设置电压
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电压: VS2
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 6
+      parameters:
+        时间: '300'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 7
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VX1
+        输出: 否
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 8
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 9
+      parameters:
+        保留小数位数: '2'
+        公式: VS2
+        符号: VS2
+        输出: 是
+    marker_operation: null
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '-'
+        最小值: '-'
+  - stage_id: 5
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 12
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 使能滞回
+    resulting_parameters:
+      measurement_mode: 使能滞回
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 使能滞回
+- id: 13
+  name: 使能滞回
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: VENH- VENL1 Vin=2.5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: VS-VS2
+        符号: VS3
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.2'
+        最小值: '-'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 使能滞回
+    resulting_parameters:
+      measurement_mode: 使能滞回
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 使能滞回
+- id: 14
+  name: 使能滞回
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: VENH1 Vin=5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        通道: '1'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 使能滞回
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        通道: '1'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 3
+      parameters:
+        标识符: '1'
+        电压: '5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 4
+      parameters:
+        时间: '50'
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 5
+      parameters:
+        保留小数位数: '2'
+        公式: '0.9'
+        符号: VS5
+        输出: 否
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 6
+      parameters:
+        保留小数位数: '2'
+        公式: '0'
+        符号: VX1
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 7
+      parameters:
+        最大重试次数: '40'
+        结束条件: VX1>4.98
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 8
+      parameters:
+        保留小数位数: '2'
+        公式: VS5+0.01
+        符号: VS5
+        输出: 否
+    - instrument_id: null
+      instrument: 信号源
+      action: 设置电压
+      operation_index: 9
+      parameters:
+        标识符: '1'
+        电压: VS5
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 10
+      parameters:
+        时间: '300'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 11
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        符号: VX1
+        输出: 否
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 12
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 13
+      parameters:
+        保留小数位数: '2'
+        公式: VS5
+        符号: VS4
+        输出: 是
+    marker_operation: null
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 14
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1.1'
+        最小值: '-'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 使能滞回
+    resulting_parameters:
+      measurement_mode: 使能滞回
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 使能滞回
+  - instrument_id: 1
+    required_parameters:
+      channel: 1
+      voltage: 5.0
+      current_limit: 0.5
+    resulting_parameters:
+      channel: 1
+      voltage: 5.0
+- id: 15
+  name: 使能滞回
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: VENL1 Vin=5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 0
+      parameters:
+        时间: '50'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 1
+      marker_type: collection
+      parameters:
+        保留小数位数: '3'
+        单位: V
+        标识符: '1'
+        符号: VX1
+        输出: 否
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 2
+      parameters:
+        保留小数位数: '2'
+        公式: VS5
+        符号: VS6
+        输出: 否
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进
+      operation_index: 3
+      parameters:
+        最大重试次数: '40'
+        结束条件: VX1<0.1
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 4
+      parameters:
+        保留小数位数: '2'
+        公式: VS6-0.01
+        符号: VS6
+        输出: 否
+    - instrument_id: null
+      instrument: 信号源
+      action: 设置电压
+      operation_index: 5
+      parameters:
+        标识符: '1'
+        电压: VS6
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 6
+      parameters:
+        时间: '300'
+    marker_operation:
+      instrument_id: 0
+      instrument: 万用表
+      action: 采集直流电压
+      operation_index: 7
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: V
+        标识符: '1'
+        符号: VX1
+        输出: 否
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: null
+      instrument: 步进
+      action: 多仪器步进结束
+      operation_index: 8
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 9
+      parameters:
+        保留小数位数: '2'
+        公式: VS6
+        符号: VS6
+        输出: 是
+    marker_operation: null
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '-'
+        最小值: '-'
+  - stage_id: 5
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 12
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 使能滞回
+    resulting_parameters:
+      measurement_mode: 使能滞回
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 使能滞回
+- id: 16
+  name: 使能滞回
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    condition: VENH- VENL1 Vin=5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: VS4-VS6
+        符号: VS7
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '0.3'
+        最小值: '-'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 使能滞回
+    resulting_parameters:
+      measurement_mode: 使能滞回
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 使能滞回
+- id: 17
+  name: 开启时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: ton1
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 0
+      parameters:
+        电压: '5.0'
+        单位: V
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 1
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 2
+      parameters:
+        通道: '1'
+        标识符: '1'
+      is_supplemented: true
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 0
+      marker_type: fixture
+      parameters:
+        型号: HCE22975
+        操作后延时: '100'
+        标识符: '1'
+        测量模式: 开启时间tON1
+  - stage_id: 2
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 1
+      parameters:
+        操作后延时: '300'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 信号源
+      action: 设置方波
+      operation_index: 2
+      parameters:
+        低电平: '0'
+        标识符: '1'
+        频率: '10'
+        高电平: '5'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 3
+      parameters:
+        时间: '500'
+    - instrument_id: 4
+      instrument: 示波器
+      action: 自动设置尺度
+      operation_index: 4
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 5
+      parameters:
+        时间: '4000'
+    - instrument_id: 4
+      instrument: 示波器
+      action: 'CH1计算CH2  '
+      operation_index: 6
+      parameters:
+        保留小数位数: '1'
+        单位: us
+        字符串: RIS,0,MIDD,RIS,0,MIDD
+        标识符: '1'
+        符号: T11
+        输出: 否
+    - instrument_id: 4
+      instrument: 示波器
+      action: 'CH1计算CH2  '
+      operation_index: 7
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        字符串: RIS,0,MIDD,RIS,0,LOWER
+        标识符: '1'
+        符号: T14
+        输出: 否
+    - instrument_id: 4
+      instrument: 示波器
+      action: 'CH1计算CH2  '
+      operation_index: 8
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        字符串: FALL,0,MIDD,FALL,0,MIDD
+        标识符: '1'
+        符号: T15
+        输出: 否
+    marker_operation:
+      instrument_id: 4
+      instrument: 示波器
+      action: 时间测试_采集上升时间
+      operation_index: 9
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        操作后延时: '100'
+        标识符: '1'
+        符号: T12
+        输出: 否
+        通道: '2'
+  - stage_id: 3
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 示波器
+      action: 时间测试_采集下降时间
+      operation_index: 10
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        操作后延时: '100'
+        标识符: '1'
+        符号: T13
+        输出: 否
+        通道: '2'
+  - stage_id: 4
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 11
+      parameters:
+        保留小数位数: '2'
+        公式: T11
+        符号: T11
+        输出: 是
+    marker_operation: null
+  - stage_id: 5
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 12
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1800'
+        最小值: '-'
+  - stage_id: 6
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 13
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 14
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+  - instrument_id: 1
+    required_parameters:
+      channel: 1
+      voltage: 5.0
+      current_limit: 0.5
+- id: 18
+  name: 上升时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: tr1
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: T12
+        符号: T12
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '2200'
+        最小值: '-'
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+- id: 19
+  name: 下降时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: tf1
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: T13
+        符号: T13
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '150'
+        最小值: '-'
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+- id: 20
+  name: EN延迟时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: tD1
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: T14
+        符号: T14
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '700'
+        最小值: '-'
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+- id: 21
+  name: 关闭时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: toff1
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: T15
+        符号: T15
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '100'
+        最小值: '-'
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+- id: 22
+  name: 开启时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: ton1 VIN=2.5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电流
+      operation_index: 0
+      parameters:
+        电流: '0.5'
+        单位: A
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置通道
+      operation_index: 1
+      parameters:
+        通道: '1'
+        标识符: '1'
+      is_supplemented: true
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 设置电压
+      operation_index: 2
+      parameters:
+        标识符: '1'
+        电压: '2.5'
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 开机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 4
+      parameters:
+        时间: '500'
+    - instrument_id: null
+      instrument: 调试
+      action: 延时
+      operation_index: 5
+      parameters:
+        时间: '4000'
+    - instrument_id: 4
+      instrument: 示波器
+      action: 'CH1计算CH2  '
+      operation_index: 6
+      parameters:
+        保留小数位数: '1'
+        单位: us
+        字符串: RIS,0,MIDD,RIS,0,MIDD
+        标识符: '1'
+        符号: T11
+        输出: 否
+    - instrument_id: 4
+      instrument: 示波器
+      action: 'CH1计算CH2  '
+      operation_index: 7
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        字符串: RIS,0,MIDD,RIS,0,LOWER
+        标识符: '1'
+        符号: T14
+        输出: 否
+    - instrument_id: 4
+      instrument: 示波器
+      action: 'CH1计算CH2  '
+      operation_index: 8
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        字符串: FALL,0,MIDD,FALL,0,MIDD
+        标识符: '1'
+        符号: T15
+        输出: 否
+    marker_operation:
+      instrument_id: 4
+      instrument: 示波器
+      action: 时间测试_采集上升时间
+      operation_index: 7
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        操作后延时: '100'
+        标识符: '1'
+        符号: T12
+        输出: 否
+        通道: '2'
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: 4
+      instrument: 示波器
+      action: 时间测试_采集下降时间
+      operation_index: 8
+      marker_type: collection
+      parameters:
+        保留小数位数: '2'
+        单位: us
+        操作后延时: '100'
+        标识符: '1'
+        符号: T13
+        输出: 否
+        通道: '2'
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 9
+      parameters:
+        保留小数位数: '2'
+        公式: T11
+        符号: T11
+        输出: 是
+    marker_operation: null
+  - stage_id: 4
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 10
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '2600'
+        最小值: '-'
+  - stage_id: 5
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 11
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 12
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 1
+    required_parameters:
+      voltage: 2.5
+      channel: 1
+      current_limit: 0.5
+    resulting_parameters:
+      voltage: 2.5
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+- id: 23
+  name: 上升时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: tr1 VIN=2.5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: T12
+        符号: T12
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '2500'
+        最小值: '-'
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+- id: 24
+  name: 下降时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: tf1 VIN=2.5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: T13
+        符号: T13
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '150'
+        最小值: '-'
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+- id: 25
+  name: EN延迟时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: tD1 VIN=2.5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: T14
+        符号: T14
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '1400'
+        最小值: '-'
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+- id: 26
+  name: 关闭时间
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: us
+    condition: toff1 VIN=2.5V
+    symbol: '-'
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: null
+      instrument: 公式
+      action: 计算
+      operation_index: 0
+      parameters:
+        保留小数位数: '2'
+        公式: T15
+        符号: T15
+        输出: 是
+    marker_operation: null
+  - stage_id: 2
+    setup_operations: []
+    marker_operation:
+      instrument_id: null
+      instrument: 判别
+      action: 合格/不合格
+      operation_index: 1
+      marker_type: judgment
+      parameters:
+        典型值: '-'
+        内控最大值: ''
+        内控最小值: ''
+        最大值: '100'
+        最小值: '-'
+  - stage_id: 3
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 2
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    - instrument_id: 3
+      instrument: 直流电子负载
+      action: 关机
+      operation_index: 3
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation: null
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 开启时间tON1
+    resulting_parameters:
+      measurement_mode: 开启时间tON1
+    inherited_fixture_state: true
+    fixture_parameters:
+      型号: HCE22975
+      操作后延时: '100'
+      标识符: '1'
+      测量模式: 开启时间tON1
+- id: 27
+  name: 复位
+  type: general
+  fail_rate: 0.02
+  priority: 1
+  metadata:
+    unit: V
+    symbol: reset
+    power: '-'
+    compensation: '0'
+    channel: '1'
+  execution:
+    measurement_time: 0.0
+  stages:
+  - stage_id: 1
+    setup_operations:
+    - instrument_id: 1
+      instrument: 供电电源
+      action: 关机
+      operation_index: 0
+      parameters:
+        操作后延时: '100'
+        标识符: '1'
+    marker_operation:
+      instrument_id: 2
+      instrument: 测试夹具
+      action: 切换
+      operation_index: 1
+      marker_type: fixture
+      parameters:
+        型号: HCE00804
+        操作后延时: '500'
+        标识符: '1'
+        测量模式: 复位
+  instrument_requirements:
+  - instrument_id: 2
+    required_parameters:
+      measurement_mode: 复位
+    resulting_parameters:
+      measurement_mode: 复位
+    fixture_parameters:
+      型号: HCE00804
+      操作后延时: '500'
+      标识符: '1'
+      测量模式: 复位
+constraints:
+  sequential:
+  - - 7
+    - 8
+  - - 7
+    - 9
+  - - 8
+    - 10
+  - - 11
+    - 12
+  - - 12
+    - 13
+  - - 14
+    - 15
+  - - 15
+    - 16
+  - - 17
+    - 18
+  - - 17
+    - 19
+  - - 17
+    - 20
+  - - 17
+    - 21
+  - - 17
+    - 22
+  - - 17
+    - 23
+  - - 17
+    - 24
+  - - 17
+    - 25
+  - - 17
+    - 26
+  fixed_position:
+  - test_id: 0
+    position: first
+  - test_id: 27
+    position: last
+instrument_id_mapping:
+  0:
+    xml_name: 万用表_1
+    xml_identifier: '1'
+    xml_type: 万用表
+    yaml_type: multimeter
+    used_identifiers:
+    - '1'
+  1:
+    xml_name: 供电电源_1
+    xml_identifier: '1'
+    xml_type: 供电电源
+    yaml_type: dc_power_supply
+    used_identifiers:
+    - '1'
+  2:
+    xml_name: 测试夹具_1
+    xml_identifier: '1'
+    xml_type: 测试夹具
+    yaml_type: test_fixture
+    used_identifiers:
+    - '1'
+  3:
+    xml_name: 直流电子负载_1
+    xml_identifier: '1'
+    xml_type: 直流电子负载
+    yaml_type: dc_electronic_load
+    used_identifiers:
+    - '1'
+  4:
+    xml_name: 示波器_1
+    xml_identifier: '1'
+    xml_type: 示波器
+    yaml_type: oscilloscope
+    used_identifiers:
+    - '1'
+test_case_metadata:
+  product_model: M
+  product_type: HCE22975
+  test_temperature: 常温
+  test_stage: 终测
+  test_conclusion: 合格品/不合格品

@@ -1,0 +1,26 @@
+{
+  "algorithm": "light_gspo",
+  "log_dir": "D:\\RL\\AC_Step_Method\\logs\\rl-light_gspo_enc-gnn_dec-pointer_arch-gnn_pointer_cstr-soft_src-HCE8055_20260809_121804",
+  "exported_at_utc": "2026-08-09T06:02:39.823447+00:00",
+  "data_artifacts": [
+    "gsc_control/GscControl_online.csv",
+    "gsc_control/GscControl_online_final.csv",
+    "gsc_control/cusum_phase_debug_summary.json",
+    "gsc_control/cusum_phase_debug_timeline.csv",
+    "sequence_space/discrete_sequence_length_hist.csv",
+    "sequence_space/discrete_sequences_by_phase.png",
+    "sequence_space/exploration_metrics.json",
+    "sequence_space/rollout_archive.npz",
+    "sequence_space/rollout_meta.json",
+    "sequence_space/sequence_embedding_2d.npy",
+    "sequence_space/sequence_features.npy",
+    "sequence_space/sequence_space_by_reward.png",
+    "training_curves/constraint_violations.png",
+    "training_curves/step_wall_time.png",
+    "training_curves/test_time.png",
+    "training_curves/total_reward.png",
+    "training_curves/training_history.json",
+    "training_curves/training_metrics.csv"
+  ],
+  "note": "sequence_space publishes only sequence_space_by_reward.png and discrete_sequences_by_phase.png (English labels). Other plots can be regenerated from CSV/NPZ/JSON; full step metrics are in training_curves/training_history.json."
+}

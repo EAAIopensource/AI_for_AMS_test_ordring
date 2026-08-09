@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<设备类别 id="供电电源">
+  <型号 id="I1">
+    <配置方式>NI-VISA</配置方式>
+    <配置 id="NI-VISA">
+      <操作 id="发送指令" Parameter="指令" HasReturn="false">
+        <指令>{指令}</指令>
+      </操作>
+      <操作 id="发送指令并读取" Parameter="指令" HasReturn="true">
+        <指令>{指令}</指令>
+      </操作>
+      <操作 id="开机" Parameter="" HasReturn="false">
+        <指令>outp on</指令>
+      </操作>
+      <操作 id="关机" Parameter="" HasReturn="false">
+        <指令>outp off</指令>
+      </操作>
+      <操作 id="设置电压" Parameter="" HasReturn="false">
+        <指令>volt {电压}</指令>
+      </操作>
+      <操作 id="设置电流" Parameter="电流" HasReturn="false">
+        <指令>current {电流}</指令>
+      </操作>
+      <操作 id="设置保护电流" Parameter="电流" HasReturn="false">
+        <指令>current:PROTection {电流};current:protection:State 1</指令>
+      </操作>
+      <操作 id="设置保护电压" Parameter="电压" HasReturn="false">
+        <指令>voltage:PROTection {电压};voltage:protection:State 1</指令>
+      </操作>
+      <操作 id="获取输出电压" Parameter="" HasReturn="true">
+        <指令>VOLTage?</指令>
+      </操作>
+      <操作 id="获取输出电流" Parameter="" HasReturn="true">
+        <指令>MEASure:CURRent?</指令>
+      </操作>
+      <操作 id="设置上限电压" Parameter="电压" HasReturn="false">
+        <指令>voltage:limit {电压}</指令>
+      </操作>
+      <操作 id="清空OCP过流保护" Parameter="" HasReturn="false">
+        <指令>current:protection:clear</指令>
+      </操作>
+    </配置>
+  </型号>
+  <型号 id="IT6322B;IT6332B;IT6952A">
+    <配置方式>NI-VISA</配置方式>
+    <配置 id="NI-VISA">
+      <操作 id="发送指令" Parameter="指令" HasReturn="false">
+        <指令>{指令}</指令>
+      </操作>
+      <操作 id="发送指令并读取" Parameter="指令" HasReturn="true">
+        <指令>{指令}</指令>
+      </操作>
+      <操作 id="开机" Parameter="" HasReturn="false">
+        <指令>outp on</指令>
+      </操作>
+      <操作 id="关机" Parameter="" HasReturn="false">
+        <指令>outp off</指令>
+      </操作>
+      <操作 id="设置电压" Parameter="" HasReturn="false">
+        <指令>volt {电压}</指令>
+      </操作>
+      <操作 id="设置电流" Parameter="电流" HasReturn="false">
+        <指令>current {电流}</指令>
+      </操作>
+      <操作 id="设置保护电流" Parameter="电流" HasReturn="false">
+        <指令>current:PROTection {电流};current:protection:State 1</指令>
+      </操作>
+      <操作 id="设置保护电压" Parameter="电压" HasReturn="false">
+        <指令>voltage:PROTection {电压};voltage:protection:State 1</指令>
+      </操作>
+      <操作 id="获取输出电压" Parameter="" HasReturn="true">
+        <指令>VOLTage?</指令>
+      </操作>
+      <操作 id="获取输出电流" Parameter="" HasReturn="true">
+        <指令>MEASure:CURRent?</指令>
+      </操作>
+      <操作 id="设置通道" Parameter="通道" HasReturn="false">
+        <指令>INSTrument:NSELect {通道}</指令>
+      </操作>
+      <操作 id="设置上限电压" Parameter="电压" HasReturn="false">
+        <指令>voltage:limit {电压}</指令>
+      </操作>
+      <操作 id="清空OCP过流保护" Parameter="" HasReturn="false">
+        <指令>current:protection:clear</指令>
+      </操作>
+      <操作 id="设置远程模式" Parameter="" HasReturn="false">
+        <指令>SYST:REM</指令>
+      </操作>
+      <操作 id="清空OVP过压保护" Parameter="" HasReturn="false">
+        <指令>voltage:protection:clear</指令>
+      </操作>
+    </配置>
+  </型号>
+</设备类别>

@@ -1,0 +1,684 @@
+# 仪器配置文件 - 基于实际XML配置生成
+# 此文件定义了所有仪器的参数、操作及其编码方式
+
+instruments:
+  # ============================================================================
+  # 供电电源 (DC Power Supply)
+  # ============================================================================
+  dc_power_supply:
+    description: "直流供电电源"
+    
+    parameters:
+      voltage:
+        type: "float"
+        unit: "V"
+        min: 0.0
+        max: 30.0
+        default: 0.0
+        encoding: "linear"
+        importance: 1.0  # 重要参数
+        
+      current_limit:
+        type: "float"
+        unit: "A"
+        min: 0.0
+        max: 5.0
+        default: 0.0
+        encoding: "linear"
+        importance: 0.9
+        
+      protection_current:
+        type: "float"
+        unit: "A"
+        min: 0.0
+        max: 5.0
+        default: 0.0
+        encoding: "linear"
+        importance: 0.8
+        
+      protection_voltage:
+        type: "float"
+        unit: "V"
+        min: 0.0
+        max: 30.0
+        default: 0.0
+        encoding: "linear"
+        importance: 0.7
+        
+      channel:
+        type: "int"
+        unit: ""
+        min: 1
+        max: 4
+        default: 1
+        encoding: "linear"
+        importance: 0.5
+    
+    operations:
+      # 控制操作
+      power_on:
+        description: "开机"
+        parameters: []
+        time_cost: 0.5
+        type: "control"
+        has_return: false
+        
+      power_off:
+        description: "关机"
+        parameters: []
+        time_cost: 0.2
+        type: "control"
+        has_return: false
+        
+      # 设置操作
+      set_voltage:
+        description: "设置电压"
+        parameters: ["voltage"]
+        time_cost: 0.1
+        type: "setting"
+        has_return: false
+        
+      set_current:
+        description: "设置电流"
+        parameters: ["current_limit"]
+        time_cost: 0.1
+        type: "setting"
+        has_return: false
+        
+      set_protection_current:
+        description: "设置保护电流"
+        parameters: ["protection_current"]
+        time_cost: 0.12
+        type: "setting"
+        has_return: false
+        
+      set_protection_voltage:
+        description: "设置保护电压"
+        parameters: ["protection_voltage"]
+        time_cost: 0.12
+        type: "setting"
+        has_return: false
+        
+      set_upper_limit_voltage:
+        description: "设置上限电压"
+        parameters: ["voltage"]
+        time_cost: 0.1
+        type: "setting"
+        has_return: false
+        
+      set_channel:
+        description: "设置通道"
+        parameters: ["channel"]
+        time_cost: 0.08
+        type: "setting"
+        has_return: false
+        
+      set_remote_mode:
+        description: "设置远程模式"
+        parameters: []
+        time_cost: 0.05
+        type: "setting"
+        has_return: false
+        
+      # 采集操作
+      get_output_voltage:
+        description: "获取输出电压"
+        parameters: []
+        time_cost: 0.2
+        type: "collection"
+        has_return: true
+        
+      get_output_current:
+        description: "获取输出电流"
+        parameters: []
+        time_cost: 0.2
+        type: "collection"
+        has_return: true
+        
+      # 维护操作
+      clear_ocp_protection:
+        description: "清空OCP过流保护"
+        parameters: []
+        time_cost: 0.1
+        type: "maintenance"
+        has_return: false
+        
+      clear_ovp_protection:
+        description: "清空OVP过压保护"
+        parameters: []
+        time_cost: 0.1
+        type: "maintenance"
+        has_return: false
+
+  # ============================================================================
+  # 直流电子负载 (DC Electronic Load)
+  # ============================================================================
+  dc_electronic_load:
+    description: "直流电子负载"
+    
+    parameters:
+      current:
+        type: "float"
+        unit: "A"
+        min: 0.0
+        max: 10.0
+        default: 0.0
+        encoding: "linear"
+        importance: 1.0
+    
+    operations:
+      power_on:
+        description: "开机"
+        parameters: []
+        time_cost: 0.5
+        type: "control"
+        has_return: false
+        
+      power_off:
+        description: "关机"
+        parameters: []
+        time_cost: 0.2
+        type: "control"
+        has_return: false
+        
+      set_current:
+        description: "设置电流"
+        parameters: ["current"]
+        time_cost: 0.1
+        type: "setting"
+        has_return: false
+        
+      read_current:
+        description: "读取电流"
+        parameters: []
+        time_cost: 0.2
+        type: "collection"
+        has_return: true
+        
+      set_remote_mode:
+        description: "设置远程模式"
+        parameters: []
+        time_cost: 0.05
+        type: "setting"
+        has_return: false
+
+  # ============================================================================
+  # 万用表 (Multimeter)
+  # ============================================================================
+  multimeter:
+    description: "数字万用表"
+    
+    parameters:
+      current_range:
+        type: "float"
+        unit: "A"
+        min: 0.001
+        max: 10.0
+        default: 1.0
+        encoding: "log"
+        importance: 0.7
+        
+      voltage_range:
+        type: "enum"
+        values: ["auto", "1V", "10V", "100V"]
+        default: "auto"
+        encoding: "onehot"
+        importance: 0.5
+    
+    operations:
+      initialize:
+        description: "初始化"
+        parameters: []
+        time_cost: 0.3
+        type: "setup"
+        has_return: false
+        
+      measure_dc_voltage:
+        description: "采集直流电压"
+        parameters: []
+        time_cost: 0.3
+        type: "collection"
+        has_return: true
+        
+      measure_ac_voltage:
+        description: "采集交流电压"
+        parameters: []
+        time_cost: 0.3
+        type: "collection"
+        has_return: true
+        
+      measure_dc_current:
+        description: "采集直流电流"
+        parameters: ["current_range"]
+        time_cost: 0.3
+        type: "collection"
+        has_return: true
+        
+      measure_resistance:
+        description: "采集电阻"
+        parameters: []
+        time_cost: 0.3
+        type: "collection"
+        has_return: true
+        
+      set_dc_voltage_range:
+        description: "直流电压档"
+        parameters: []
+        time_cost: 0.1
+        type: "setting"
+        has_return: false
+
+  # ============================================================================
+  # 示波器 (Oscilloscope)
+  # ============================================================================
+  oscilloscope:
+    description: "数字示波器"
+    
+    parameters:
+      vertical_scale:
+        type: "float"
+        unit: "V/div"
+        min: 0.001
+        max: 10.0
+        default: 1.0
+        encoding: "log"
+        importance: 1.0
+        
+      horizontal_scale:
+        type: "float"
+        unit: "s/div"
+        min: 1e-9
+        max: 1.0
+        default: 1e-3
+        encoding: "log"
+        importance: 1.0
+        
+      trigger_level:
+        type: "float"
+        unit: "V"
+        min: -10.0
+        max: 10.0
+        default: 0.0
+        encoding: "linear"
+        importance: 0.9
+        
+      trigger_mode:
+        type: "enum"
+        values: ["auto", "normal", "single", "stopped", "average", "peak"]
+        default: "auto"
+        encoding: "onehot"
+        importance: 0.7
+        
+      trigger_direction:
+        type: "enum"
+        values: ["POS", "NEG", "BOTH"]
+        default: "POS"
+        encoding: "onehot"
+        importance: 0.6
+        
+      coupling:
+        type: "enum"
+        values: ["DC", "AC", "GND"]
+        default: "DC"
+        encoding: "onehot"
+        importance: 0.8
+        
+      channel:
+        type: "int"
+        unit: ""
+        min: 1
+        max: 4
+        default: 1
+        encoding: "linear"
+        importance: 0.7
+        
+      offset:
+        type: "float"
+        unit: "V"
+        min: -10.0
+        max: 10.0
+        default: 0.0
+        encoding: "linear"
+        importance: 0.5
+        
+      timebase_range:
+        type: "float"
+        unit: "s"
+        min: 1e-9
+        max: 1.0
+        default: 1e-3
+        encoding: "log"
+        importance: 0.8
+        
+      sampling_rate:
+        type: "float"
+        unit: "Sa/s"
+        min: 1e3
+        max: 1e9
+        default: 1e6
+        encoding: "log"
+        importance: 0.7
+    
+    operations:
+      # 采集操作（有返回值）
+      measure_ripple_voltage:
+        description: "采集纹波电压"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_frequency:
+        description: "采集频率"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_ripple_voltage_mv:
+        description: "采集纹波电压mV"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_peak_to_peak:
+        description: "采集峰峰值"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_rise_time:
+        description: "采集上升时间"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_fall_time:
+        description: "采集下降时间"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_positive_peak:
+        description: "采集正尖峰"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_negative_peak:
+        description: "采集负尖峰"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_vmax:
+        description: "读取Vmax"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_vtop:
+        description: "读取Vtop"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_vmin:
+        description: "读取Vmin"
+        parameters: ["channel"]
+        time_cost: 0.5
+        type: "collection"
+        has_return: true
+        
+      measure_delay:
+        description: "采集双通道延时"
+        parameters: ["channel"]
+        time_cost: 0.6
+        type: "collection"
+        has_return: true
+        
+      # 设置操作
+      set_vertical_scale:
+        description: "设置垂直幅度"
+        parameters: ["vertical_scale"]
+        time_cost: 0.08
+        type: "setting"
+        has_return: false
+        
+      set_horizontal_scale:
+        description: "设置水平时基"
+        parameters: ["horizontal_scale"]
+        time_cost: 0.08
+        type: "setting"
+        has_return: false
+        
+      set_trigger:
+        description: "设置触发"
+        parameters: ["channel", "trigger_direction", "trigger_level"]
+        time_cost: 0.12
+        type: "setting"
+        has_return: false
+        
+      set_channel:
+        description: "设置通道"
+        parameters: ["channel", "coupling", "vertical_scale", "offset"]
+        time_cost: 0.15
+        type: "setting"
+        has_return: false
+        
+      set_timebase:
+        description: "设置时基"
+        parameters: ["timebase_range"]
+        time_cost: 0.1
+        type: "setting"
+        has_return: false
+        
+      set_timebase_and_sampling:
+        description: "时间测试_时基设置"
+        parameters: ["timebase_range", "sampling_rate"]
+        time_cost: 0.12
+        type: "setting"
+        has_return: false
+        
+      set_amplitude:
+        description: "时间测试_幅值设置"
+        parameters: ["channel", "vertical_scale", "coupling", "offset"]
+        time_cost: 0.15
+        type: "setting"
+        has_return: false
+        
+      set_trigger_config:
+        description: "时间测试_触发设置"
+        parameters: ["channel", "trigger_direction", "trigger_level", "coupling"]
+        time_cost: 0.15
+        type: "setting"
+        has_return: false
+        
+      auto_scale:
+        description: "自动设置尺度"
+        parameters: []
+        time_cost: 0.3
+        type: "setup"
+        has_return: false
+        
+      enable_single_trigger:
+        description: "示波器开启单次触发"
+        parameters: []
+        time_cost: 0.1
+        type: "control"
+        has_return: false
+
+  # ============================================================================
+  # 信号源 (Signal Generator)
+  # ============================================================================
+  signal_generator:
+    description: "信号发生器"
+    
+    parameters:
+      frequency:
+        type: "float"
+        unit: "Hz"
+        min: 1.0
+        max: 1e6
+        default: 1000.0
+        encoding: "log"
+        importance: 1.0
+        
+      high_level:
+        type: "float"
+        unit: "V"
+        min: 0.0
+        max: 10.0
+        default: 5.0
+        encoding: "linear"
+        importance: 0.9
+        
+      low_level:
+        type: "float"
+        unit: "V"
+        min: 0.0
+        max: 10.0
+        default: 0.0
+        encoding: "linear"
+        importance: 0.9
+        
+      voltage:
+        type: "float"
+        unit: "V"
+        min: 0.0
+        max: 10.0
+        default: 5.0
+        encoding: "linear"
+        importance: 0.8
+        
+      current:
+        type: "float"
+        unit: "A"
+        min: 0.0
+        max: 1.0
+        default: 0.0
+        encoding: "linear"
+        importance: 0.7
+        
+      channel:
+        type: "int"
+        unit: ""
+        min: 1
+        max: 2
+        default: 1
+        encoding: "linear"
+        importance: 0.5
+    
+    operations:
+      power_on:
+        description: "开机"
+        parameters: []
+        time_cost: 0.5
+        type: "control"
+        has_return: false
+        
+      power_off:
+        description: "关机"
+        parameters: []
+        time_cost: 0.2
+        type: "control"
+        has_return: false
+        
+      set_square_wave:
+        description: "设置方波"
+        parameters: ["frequency", "high_level", "low_level"]
+        time_cost: 0.15
+        type: "setting"
+        has_return: false
+        
+      set_voltage:
+        description: "设置电压"
+        parameters: ["voltage"]
+        time_cost: 0.1
+        type: "setting"
+        has_return: false
+        
+      set_current:
+        description: "设置电流"
+        parameters: ["current"]
+        time_cost: 0.1
+        type: "setting"
+        has_return: false
+        
+      set_channel:
+        description: "设置通道"
+        parameters: ["channel"]
+        time_cost: 0.08
+        type: "setting"
+        has_return: false
+        
+      set_protection_current:
+        description: "设置保护电流"
+        parameters: ["current"]
+        time_cost: 0.12
+        type: "setting"
+        has_return: false
+        
+      set_protection_voltage:
+        description: "设置保护电压"
+        parameters: ["voltage"]
+        time_cost: 0.12
+        type: "setting"
+        has_return: false
+        
+      read_current:
+        description: "读取电流"
+        parameters: []
+        time_cost: 0.2
+        type: "collection"
+        has_return: true
+        
+      hsw_config:
+        description: "HSW配置"
+        parameters: []
+        time_cost: 0.2
+        type: "setup"
+        has_return: false
+
+  # ============================================================================
+  # 测试夹具 (Test Fixture)
+  # ============================================================================
+  # 注意：测试夹具主要用于切换测量模式，不参与参数编码
+  # 但需要记录操作以便JSP调度
+  test_fixture:
+    description: "测试夹具"
+    
+    parameters:
+      measurement_mode:
+        type: "enum"
+        values: ["S00", "S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", 
+                 "S09", "S0A", "S0B", "S0C", "S0D", "S0E", "S0F", "S10", "S11", 
+                 "S12", "S13", "S14"]
+        default: "S00"
+        encoding: "onehot"
+        importance: 0.5
+    
+    operations:
+      switch_mode:
+        description: "切换"
+        parameters: ["measurement_mode"]
+        time_cost: 0.3  # 夹具切换需要时间
+        type: "fixture"
+        has_return: false
+
+# ============================================================================
+# 全局配置
+# ============================================================================
+global:
+  default_operation_time: 0.1  # 默认操作时间（秒）
+  default_measurement_time: 0.5  # 默认测量时间（秒）
+  parameter_change_penalty: 0.03  # 参数变化惩罚系数
+  stability_reward: 0.02  # 参数稳定奖励
