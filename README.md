@@ -1,12 +1,15 @@
-# Cross-Model Generalizable Test Ordering for Analog/Mixed-Signal ICs via Graph Neural Networks and Sequence-Level Reinforcement Learning
-
+# Transferable Graph-Based Reinforcement Learning for Constrained Sequencing with Stateful Shared Resources: An Application to Analog and Mixed-Signal Integrated-Circuit Testing
 Open-source implementation of a **cross-model generalizable test-ordering** method for **analog/mixed-signal ICs**.
 
 This repository contains the core method from the paper: **heterogeneous graph encoding (GNN) + Pointer Network size-adaptive decoding + sequence-level reinforcement learning (Light-GSPO) + constraint-adaptive composite time reward**, together with the **datasets** used in the formal experiments (production-line raw test cases and simulation-ready YAML). It does **not** include RL algorithm baselines, constraint-handling comparison pipelines, the full Exp1–4 experiment suite, or meta-heuristic baselines.
 
 ---
 
+
+
 ## 1. Overview
+
+
 
 ### 1.1 Problem
 
@@ -28,37 +31,47 @@ Light-GSPO sequence-level policy optimization
 JSP scheduling simulation → makespan + constraint violations → reward
 ```
 
-| Component | Role |
-|-----------|------|
-| **Heterogeneous graph + GNN** | Encode usage and constraint relations among test items and instruments |
-| **Pointer Network** | Size-adaptive sequence decoding for variable \(N\) |
-| **Composite time reward** | Map constraint violations into physically meaningful equivalent-time penalties without manual weight tuning |
-| **Light-GSPO** | Lightweight sequence-level policy optimization via on-policy updates with within-group relative advantages |
-| **GSC / curriculum** | Stabilize long-sequence training; learn time first, then introduce constraints |
+
+| Component                     | Role                                                                                                        |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Heterogeneous graph + GNN** | Encode usage and constraint relations among test items and instruments                                      |
+| **Pointer Network**           | Size-adaptive sequence decoding for variable N                                                              |
+| **Composite time reward**     | Map constraint violations into physically meaningful equivalent-time penalties without manual weight tuning |
+| **Light-GSPO**                | Lightweight sequence-level policy optimization via on-policy updates with within-group relative advantages  |
+| **GSC / curriculum**          | Stabilize long-sequence training; learn time first, then introduce constraints                              |
+
 
 In the paper setting, the policy is trained only on **HCE8055** and evaluated for cross-model generalization on **15** held-out chip models (average relative improvement about **9.90%**).
 
 ---
 
+
+
 ## 2. Dataset
+
+
 
 ### 2.1 Declaration
 
 This repository releases two complementary forms of the same chip-test corpus for open use:
 
-| Location | Content | Intended use |
-|----------|---------|--------------|
-| **`raw_data/`** | Production-line **original, loadable test-case files** (chip XMLs under `raw_data/testcase/`, instrument XMLs under `raw_data/instrument/`) | Reference for native program structure; **readers must implement their own format adaptation / tooling** before loading on a production test system or integrating with other pipelines (this repo does not ship a turnkey loader for arbitrary hosts) |
-| **`configs/`** | **Converted YAML** for the simulation environment in this repo (per-chip suites + `instruments_config.yaml`) | Training, inference, and JSP scheduling simulation with Light-GSPO |
 
-Readers may use either form according to their own needs (reproduction, secondary research, or integration with other pipelines). Using `raw_data/` outside this package **requires self-developed format adaptation**. The training and inference scripts here consume **`configs/` only**; `raw_data/` is the upstream source and is not required at runtime.
+| Location    | Content                                                                                                                                     | Intended use                                                                                                                                                                                                                                           |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `raw_data/` | Production-line **original, loadable test-case files** (chip XMLs under `raw_data/testcase/`, instrument XMLs under `raw_data/instrument/`) | Reference for native program structure; **readers must implement their own format adaptation / tooling** before loading on a production test system or integrating with other pipelines (this repo does not ship a turnkey loader for arbitrary hosts) |
+| `configs/`  | **Converted YAML** for the simulation environment in this repo (per-chip suites + `instruments_config.yaml`)                                | Training, inference, and JSP scheduling simulation with Light-GSPO                                                                                                                                                                                     |
+
+
+Readers may use either form according to their own needs (reproduction, secondary research, or integration with other pipelines). Using `raw_data/` outside this package **requires self-developed format adaptation**. The training and inference scripts here consume `configs/` **only**; `raw_data/` is the upstream source and is not required at runtime.
 
 ### 2.2 Chip split (formal experiments)
 
-| Split | Chips |
-|-------|-------|
-| **Train (1)** | `HCE8055` |
+
+| Split             | Chips                                                                                                                                                                   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Train (1)**     | `HCE8055`                                                                                                                                                               |
 | **Held-out (15)** | `HCE22975`, `HCE3003`, `HCE3009`, `HCE4600`, `HCE4613`, `HCE4615`, `HCE4620`, `HCE4622`, `HCE4628`, `HCE4630`, `HCE4644`, `HCE4700`, `HCE60M1404`, `HCE8027`, `HCE8056` |
+
 
 Simulation instrument library: `configs/instruments_config.yaml`.
 
@@ -68,11 +81,13 @@ This package includes a **locally pretrained Light-GSPO checkpoint** trained on 
 
 **Weights** (`saved_models/gnn_pointer/`):
 
-| File | Role |
-|------|------|
-| `saved_models/gnn_pointer/light_gspo_latest_cstr-soft_HCE8055.pth` | Latest pointer (recommended for inference) |
-| `saved_models/gnn_pointer/light_gspo_cstr-soft_HCE8055_ep200.pth` | Episode / step-200 snapshot |
-| `saved_models/gnn_pointer/light_gspo_cstr-soft_HCE8055_20260809_121804.pth` | Timestamped run checkpoint |
+
+| File                                                                        | Role                                       |
+| --------------------------------------------------------------------------- | ------------------------------------------ |
+| `saved_models/gnn_pointer/light_gspo_latest_cstr-soft_HCE8055.pth`          | Latest pointer (recommended for inference) |
+| `saved_models/gnn_pointer/light_gspo_cstr-soft_HCE8055_ep200.pth`           | Episode / step-200 snapshot                |
+| `saved_models/gnn_pointer/light_gspo_cstr-soft_HCE8055_20260809_121804.pth` | Timestamped run checkpoint                 |
+
 
 **Training log** (same run `20260809_121804`):
 
@@ -93,6 +108,8 @@ python infer.py saved_models/gnn_pointer/light_gspo_latest_cstr-soft_HCE8055.pth
 ```
 
 ---
+
+
 
 ## 3. Repository Layout
 
@@ -120,7 +137,11 @@ New training runs also write under `logs/` and `saved_models/` by default.
 
 ---
 
+
+
 ## 4. Installation
+
+
 
 ### Option A: Conda (recommended)
 
@@ -151,6 +172,8 @@ CPU-only fallback indexes are documented at the top of `requirements.txt`.
 
 ---
 
+
+
 ## 5. How to Run
 
 Run all commands from the repository root.
@@ -172,13 +195,17 @@ python unified_rl_train.py --no-gsc
 
 Common options:
 
-| Argument | Meaning |
-|----------|---------|
-| `--num_steps` | Training steps (formal experiments typically use 200) |
-| `--group_size` | Group size \(G\) (default 8) |
-| `--multi-seed` | Multi-seed training |
-| `--seeds 123 124 ...` | Explicit seed list |
-| `--gsc` / `--no-gsc` | Enable / disable GSC |
+
+| Argument              | Meaning                                               |
+| --------------------- | ----------------------------------------------------- |
+| `--num_steps`         | Training steps (formal experiments typically use 200) |
+| `--group_size`        | Group size G (default 8)                              |
+| `--multi-seed`        | Multi-seed training                                   |
+| `--seeds 123 124 ...` | Explicit seed list                                    |
+| `--gsc` / `--no-gsc`  | Enable / disable GSC                                  |
+
+
+
 
 ### 5.2 Inference (Cross-Model Test Ordering)
 
@@ -199,24 +226,30 @@ python unified_rl_train.py -h
 
 ---
 
+
+
 ## 6. Key Configuration (`config.py`)
 
-| Setting | Typical formal value | Description |
-|---------|----------------------|-------------|
-| `RL_ALGORITHM` | `light_gspo` | Training algorithm (fixed) |
-| `TEST_CONFIG_PATH` | `./configs/HCE8055.yaml` | Training chip |
-| `INSTRUMENT_CONFIG_PATH` | `./configs/instruments_config.yaml` | Instrument library |
-| `POLICY_ENCODER_TYPE` | `gnn` | Graph encoder |
-| `DECODER_TYPE` | `pointer` | Sequence decoder |
-| `FINE_TUNE_TOTAL_STEPS` | `200` | Training steps |
-| `PPO_ROLLOUT_SIZE` / `GSPO_GROUP_SIZE` | `8` | Group size \(G\) |
-| `CONSTRAINT_REWARD_MODE` | `composite_time` | Composite time reward |
-| `RL_CURRICULUM_ENABLED` | `True` | Curriculum learning |
-| `GSC_ENABLED` | `True` | GSC (group-size control) master switch |
-| `GSC_S_GOAL` | `0.15` | Stability target \(S_{\mathrm{goal}}\) |
-| `GSC_G_MIN` / `GSC_G_MAX` | `8` / `16` | Adaptive group-size bounds |
+
+| Setting                                | Typical formal value                | Description                            |
+| -------------------------------------- | ----------------------------------- | -------------------------------------- |
+| `RL_ALGORITHM`                         | `light_gspo`                        | Training algorithm (fixed)             |
+| `TEST_CONFIG_PATH`                     | `./configs/HCE8055.yaml`            | Training chip                          |
+| `INSTRUMENT_CONFIG_PATH`               | `./configs/instruments_config.yaml` | Instrument library                     |
+| `POLICY_ENCODER_TYPE`                  | `gnn`                               | Graph encoder                          |
+| `DECODER_TYPE`                         | `pointer`                           | Sequence decoder                       |
+| `FINE_TUNE_TOTAL_STEPS`                | `200`                               | Training steps                         |
+| `PPO_ROLLOUT_SIZE` / `GSPO_GROUP_SIZE` | `8`                                 | Group size G                           |
+| `CONSTRAINT_REWARD_MODE`               | `composite_time`                    | Composite time reward                  |
+| `RL_CURRICULUM_ENABLED`                | `True`                              | Curriculum learning                    |
+| `GSC_ENABLED`                          | `True`                              | GSC (group-size control) master switch |
+| `GSC_S_GOAL`                           | `0.15`                              | Stability target S_{\mathrm{goal}}     |
+| `GSC_G_MIN` / `GSC_G_MAX`              | `8` / `16`                          | Adaptive group-size bounds             |
+
 
 ---
+
+
 
 ## 7. Paper
 
